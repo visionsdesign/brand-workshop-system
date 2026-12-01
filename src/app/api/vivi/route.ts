@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { anthropic, FALLBACK, MODEL } from '@/lib/portal/guide';
 import { hit, visitorId } from '@/lib/portal/ratelimit';
 import { VIVI_LIMITS, viviSystem } from '@/lib/portal/vivi-chat';
+import { packagesViviSystem } from '@/lib/products/vivi';
 import { describePage, isConversationId, saveConversation } from '@/lib/portal/vivi-log';
 import type { ChatTurn } from '@/lib/portal/types';
 
@@ -72,7 +73,7 @@ export async function POST(req: Request) {
           ...FALLBACK,
           output_config: { effort: 'low' },
           cache_control: { type: 'ephemeral' },
-          system: viviSystem(),
+          system: body?.topic === 'packages' ? packagesViviSystem() : viviSystem(),
           messages: turns.map((t) => ({ role: t.role, content: t.content })),
         });
         let said = '';

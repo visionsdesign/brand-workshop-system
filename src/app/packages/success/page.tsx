@@ -4,6 +4,7 @@ import { categoryOf, findPackage, gbp } from '@/lib/products/catalogue';
 import { balanceDue, purchaseFromStripe, recordPurchase, type Purchase } from '@/lib/products/purchases';
 import { productsBase } from '@/lib/products/request';
 import '../packages.css';
+import { ViviBubble } from '@/components/portal/ViviBubble';
 
 export const dynamic = 'force-dynamic';
 
@@ -81,6 +82,7 @@ export default async function PackagesSuccess({ searchParams }: { searchParams: 
         )}
       </div>
       <footer className="pt-foot">© Visions Design</footer>
+      <ViviBubble topic="packages" />
     </main>
   );
 }

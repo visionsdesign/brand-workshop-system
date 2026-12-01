@@ -3,6 +3,10 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ChatTurn } from '@/lib/portal/types';
 import { VIVI_FAQ, VIVI_URL } from '@/lib/portal/vivi';
+import { PACKAGES_VIVI_FAQ } from '@/lib/products/vivi';
+
+/** Which page ViVi is on: the workshop pages, or the packages page */
+export type ViviTopic = 'workshop' | 'packages';
 
 const RING = 'Ask me anything · Ask me anything · Ask me anything · ';
 const DISMISSED = 'vivi-dismissed';
@@ -13,7 +17,8 @@ const MAX_CHARS = 600;
  * with a rotating "Ask me anything" ring. Sample questions are answered
  * instantly; anything else (and any follow-up) goes to ViVi's AI chat.
  */
-export function ViviBubble() {
+export function ViviBubble({ topic = 'workshop' }: { topic?: ViviTopic }) {
+  const faq = topic === 'packages' ? PACKAGES_VIVI_FAQ : VIVI_FAQ;
   const [open, setOpen] = useState(false);
   const [turns, setTurns] = useState<ChatTurn[]>([]);
   const [input, setInput] = useState('');
@@ -44,8 +49,8 @@ export function ViviBubble() {
     setError('');
     conversationId.current = null;
     setTurns([
-      { role: 'user', content: VIVI_FAQ[i].q },
-      { role: 'assistant', content: VIVI_FAQ[i].a.join('\n\n') },
+      { role: 'user', content: faq[i].q },
+      { role: 'assistant', content: faq[i].a.join('\n\n') },
     ]);
   }
 
@@ -63,7 +68,7 @@ export function ViviBubble() {
       const r = await fetch('/api/vivi', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ turns: next, conversationId: conversationId.current, page: window.location.pathname }),
+        body: JSON.stringify({ turns: next, conversationId: conversationId.current, page: pagePath(topic), topic }),
       });
       if (!r.ok || !r.body) {
         setTurns(next.slice(0, -1));
@@ -97,7 +102,7 @@ export function ViviBubble() {
             {turns.length ? (
               <button type="button" className="vivi-back" onClick={() => { setTurns([]); setError(''); conversationId.current = null; }}>← Questions</button>
             ) : (
-              <span><strong>Hi, I’m ViVi.</strong> Ask me anything about the workshop:</span>
+              <span><strong>Hi, I’m ViVi.</strong> Ask me anything about {topic === 'packages' ? 'our packages' : 'the workshop'}:</span>
             )}
             <button type="button" className="vivi-close" onClick={close} aria-label="Close">×</button>
           </div>
@@ -112,7 +117,7 @@ export function ViviBubble() {
             </div>
           ) : (
             <ul className="vivi-questions">
-              {VIVI_FAQ.map((f, i) => (
+              {faq.map((f, i) => (
                 <li key={f.q}>
                   <button type="button" onClick={() => sample(i)}>{f.q}</button>
                 </li>
@@ -164,4 +169,11 @@ export function ViviBubble() {
       </button>
     </div>
   );
+}
+
+/** The page for the team's chat log. On the packages subdomain the path has no /packages prefix, so add it. */
+function pagePath(topic: ViviTopic): string {
+  const p = window.location.pathname;
+  if (topic !== 'packages' || p.startsWith('/packages')) return p;
+  return p === '/' ? '/packages' : `/packages${p}`;
 }

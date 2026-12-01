@@ -33,6 +33,8 @@ export async function describePage(path: unknown): Promise<{ page: string; works
   if (p === '/' || p === '') return { page: 'Landing page', workshopId: null };
   if (p === '/buy/guided') return { page: 'Buy: Guided', workshopId: null };
   if (p === '/buy/self-serve') return { page: 'Buy: Self-serve', workshopId: null };
+  if (p === '/packages') return { page: 'Packages page', workshopId: null };
+  if (p === '/packages/success') return { page: 'Packages: thank you', workshopId: null };
   const m = p.match(/^\/start\/([A-Za-z0-9_-]+)(\/booked)?$/);
   if (m) {
     const w = await portalStore().getByToken(m[1]);

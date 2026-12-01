@@ -11,6 +11,7 @@ import {
 } from '@/lib/products/catalogue';
 import { billingNote, productsCanBuy } from '@/lib/products/checkout';
 import { BuyButton } from './BuyButton';
+import { ViviBubble } from '@/components/portal/ViviBubble';
 import './packages.css';
 
 export const dynamic = 'force-dynamic';
@@ -198,6 +199,7 @@ export default async function Packages({ searchParams }: { searchParams: Promise
         {termsUrl() && <a href={termsUrl()}>Terms &amp; conditions</a>}
         {privacyUrl() && <a href={privacyUrl()}>Privacy policy</a>}
       </footer>
+      <ViviBubble topic="packages" />
     </main>
   );
 }
