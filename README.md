@@ -27,6 +27,25 @@ Without Supabase, portal data and uploads are kept in `.data/` on this machine (
 
 **Google Drive**: with `GOOGLE_SERVICE_ACCOUNT_EMAIL` and `GOOGLE_PRIVATE_KEY`, the team page lists a workshop's linked Drive folder and can import files from it. **Drive sync**: with `GOOGLE_DRIVE_SYNC_FOLDER` set to a folder in a Shared Drive (the service account added to the Shared Drive as a Content manager), every workshop gets its own folder there with an Intake doc, a Workshop answers doc (self-serve) and a Files folder. Uploads are copied as they arrive, the docs are rewritten when the intake is saved, the workshop is submitted or completed, and the team can press "Sync to Drive now". One way only: deleting in the app leaves the Drive copy. Run `supabase/schema.sql` for the `drive_sync_folder_id` and `drive_file_id` columns.
 
+## Products page (packages.visionsdesign.co.uk)
+
+An unlisted page selling 15 fixed packages (Growth, Hosting, Web, Video, Branding × 3), from the "Visions Design Products Page — Team Brief" doc. It is served by this same app: `src/proxy.ts` maps every page on a `packages.*` host into `/packages`, so the workshop and team pages aren't reachable there. Locally, open `/packages` or `http://packages.localhost:3000`.
+
+| Path | What |
+|---|---|
+| `src/lib/products/catalogue.ts` | Every package: name, price (pence, ex VAT), inclusions. Change prices here. |
+| `src/lib/products/checkout.ts` | Stripe Checkout: Growth and Hosting are monthly subscriptions; Web, Video and Branding take a 25% deposit with a VAT invoice |
+| `src/lib/products/purchases.ts` | Records each purchase (`product_purchases` table) and posts it to Slack once |
+| `src/app/packages/` | The page, the Buy buttons and the success page |
+
+**Discount codes**: clients enter them at checkout ("Add promotion code"). Make them in Stripe: Product catalogue → Coupons → create a coupon (% or £ off; for monthly plans also choose once, a number of months, or forever), then add a customer-facing promotion code such as `SPRING10`. Expiry dates, usage limits and first-order-only rules are set on the code in Stripe, with no deploy needed. On projects the code comes off the deposit; a percentage code is also taken off the balance shown to the client and in Slack, so apply the same coupon to the balance invoice. A £-off code is taken in full from the deposit.
+
+**Onboarding**: the success page links to the onboarding form at `PRODUCTS_ONBOARDING_URL` (default https://form.visions.plus/start).
+
+Link to one category or package with an anchor: `/#hosting`, `/#care-plan`. Stripe collects the client's name, email, billing address and company name. Payment methods come from the Stripe dashboard, so Bacs Direct Debit appears at checkout once it is switched on there. The same webhook (`/api/stripe/webhook`) handles purchases; add `checkout.session.async_payment_failed` to its events for failed Direct Debits. Run `supabase/schema.sql` for the `product_purchases` table.
+
+Going live: add the subdomain to the Netlify site as a domain alias, add a Cloudflare CNAME (DNS only) to the Netlify site, run the schema, and set the `PRODUCTS_*` variables in `.env.example`.
+
 ## Links per client
 
 | Who | Link |

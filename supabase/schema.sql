@@ -223,3 +223,31 @@ create table if not exists portal_enquiries (
 );
 create index if not exists portal_enquiries_created on portal_enquiries (created_at desc);
 alter table portal_enquiries enable row level security;
+
+-- ---------------------------------------------------------------------------
+-- Products page (packages.visionsdesign.co.uk): one row per completed Stripe
+-- Checkout. Same rule: RLS on, no policies, server only.
+
+create table if not exists product_purchases (
+  id uuid primary key default gen_random_uuid(),
+  stripe_session_id text not null unique,
+  package_id text not null,
+  billing text not null check (billing in ('monthly', 'project')),
+  company text,
+  contact_name text,
+  contact_email text,
+  amount_pence int not null default 0,          -- charged today, inc VAT
+  total_pence int not null,                     -- monthly fee or full project price, ex VAT
+  balance_pence int,                            -- projects: still to invoice, ex VAT
+  payment_status text not null,                 -- paid | unpaid (Direct Debit pending) | failed
+  stripe_customer_id text,
+  stripe_subscription_id text,
+  created_at timestamptz not null default now()
+);
+create index if not exists product_purchases_created on product_purchases (created_at desc);
+alter table product_purchases enable row level security;
+
+-- Discount codes on the products page (run again on an existing database)
+alter table product_purchases add column if not exists promo_code text;
+alter table product_purchases add column if not exists discount_label text;
+alter table product_purchases add column if not exists discount_pence int not null default 0;

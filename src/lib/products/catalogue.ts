@@ -1,0 +1,142 @@
+// The Visions products page: 15 fixed packages, 5 categories × 3 tiers.
+// Change a name, price or inclusion here and redeploy. Prices are pence, ex VAT.
+// Source: "Visions Design Products Page — Team Brief" (prices still to be approved by Dan).
+
+export type Billing = 'monthly' | 'project';
+
+export interface Category {
+  id: string;
+  name: string;
+  billing: Billing;
+  lead: string;
+}
+
+export interface Package {
+  /** Used in links (#web-launch) and Stripe metadata. Keep stable once live. */
+  id: string;
+  category: string;
+  name: string;
+  /** Monthly fee for recurring packages, full project price for one-offs */
+  pricePence: number;
+  summary: string;
+  inclusions: string[];
+  /** Shown as a small tag on the card */
+  tag?: string;
+}
+
+/** Recurring packages run for at least this many months */
+export const MIN_TERM_MONTHS = 12;
+/** One-off projects are booked with this share of the price */
+export const DEPOSIT_PERCENT = 25;
+export const VAT_PERCENT = 20;
+
+export const CATEGORIES: Category[] = [
+  { id: 'growth', name: 'Growth', billing: 'monthly', lead: 'Get found, get chosen. Monthly SEO, content and ads to bring in more of the right enquiries.' },
+  { id: 'hosting', name: 'Hosting', billing: 'monthly', lead: 'Fast, secure UK hosting for your website, with as much or as little looking after as you need.' },
+  { id: 'web', name: 'Web', billing: 'project', lead: 'A new website, designed and built by our team, from a sharp five-page site to a full bespoke build.' },
+  { id: 'video', name: 'Video', billing: 'project', lead: 'Video that people watch to the end, from a half-day social shoot to a scripted brand film.' },
+  { id: 'branding', name: 'Branding', billing: 'project', lead: 'A brand that looks and sounds like you, from a logo and palette to the full Brand DNA.' },
+];
+
+export const PACKAGES: Package[] = [
+  // Growth
+  {
+    id: 'grow-local', category: 'growth', name: 'Grow Local', pricePence: 39500,
+    summary: 'Show up when people nearby search for what you do.',
+    inclusions: ['Google Business Profile management', 'Local SEO on up to 5 key pages', 'Monthly technical health check', '1 article a month', 'Monthly report'],
+  },
+  {
+    id: 'grow', category: 'growth', name: 'Grow', pricePence: 79500, tag: 'Most popular',
+    summary: 'Site-wide SEO and fresh content to grow steadily, month after month.',
+    inclusions: ['Everything in Grow Local', 'Site-wide on-page SEO', '2 articles a month', '1 new landing page a quarter', 'Conversion tweaks', 'Quarterly strategy call'],
+  },
+  {
+    id: 'grow-plus', category: 'growth', name: 'Grow Plus', pricePence: 149500,
+    summary: 'SEO, content and paid search working together.',
+    inclusions: ['Everything in Grow', 'Google Ads management (ad spend billed separately)', '4 articles a month', 'AI search visibility tracking', 'Monthly strategy call'],
+  },
+
+  // Hosting
+  {
+    id: 'essential-hosting', category: 'hosting', name: 'Essential Hosting', pricePence: 3900,
+    summary: 'Reliable hosting for a site you look after yourself.',
+    inclusions: ['Shared UK server', 'SSL certificate', 'Daily backups', 'Uptime monitoring', 'Changes billed at our hourly rate'],
+  },
+  {
+    id: 'care-plan', category: 'hosting', name: 'Care Plan', pricePence: 9900, tag: 'Best value',
+    summary: 'Hosting plus updates, security and an hour of changes every month.',
+    inclusions: ['Everything in Essential Hosting', '1 hour of changes a month', 'Core and plugin updates', 'Security monitoring', 'Client portal access', 'Next-working-day response'],
+  },
+  {
+    id: 'dedicated-server', category: 'hosting', name: 'Dedicated Server', pricePence: 24900,
+    summary: 'Your own server, a staging site and priority support.',
+    inclusions: ['Your own dedicated server', '2 hours of changes a month', 'Staging site', 'Performance tuning', 'Same-day priority response'],
+  },
+
+  // Web
+  {
+    id: 'web-launch', category: 'web', name: 'Launch', pricePence: 199500,
+    summary: 'A sharp, mobile-ready site to get you online properly.',
+    inclusions: ['Up to 5 pages on our design framework', 'Mobile-ready', 'Contact form', 'Basic SEO setup', '2 rounds of revisions', 'Around 4 weeks'],
+  },
+  {
+    id: 'web-business', category: 'web', name: 'Business', pricePence: 399500, tag: 'Most popular',
+    summary: 'A custom-designed site you can update yourself.',
+    inclusions: ['Up to 10 pages, custom design', 'Copy support', 'Blog and CMS, with training', 'Analytics and Search Console setup', 'Around 6 weeks'],
+  },
+  {
+    id: 'web-pro', category: 'web', name: 'Pro', pricePence: 699500,
+    summary: 'A bespoke build with an integration or a simple shop.',
+    inclusions: ['Up to 20 pages, bespoke design', 'One integration (CRM or booking) or a shop of up to 50 products', 'Conversion copywriting', 'Around 8 to 10 weeks'],
+  },
+
+  // Video
+  {
+    id: 'video-social', category: 'video', name: 'Social Pack', pricePence: 79500,
+    summary: 'Short vertical videos ready for your social channels.',
+    inclusions: ['Half-day shoot', '3 vertical edits (30 to 60 seconds)', 'Captions', 'Licensed music'],
+  },
+  {
+    id: 'video-brand-film', category: 'video', name: 'Brand Film', pricePence: 199500, tag: 'Most popular',
+    summary: 'A hero film for your website, plus cut-downs for social.',
+    inclusions: ['Full-day shoot', '60 to 90 second hero film', '3 social cut-downs', 'Light scripting', 'Licensed music'],
+  },
+  {
+    id: 'video-pro', category: 'video', name: 'Video Pro', pricePence: 399500,
+    summary: 'A fully scripted production with motion graphics.',
+    inclusions: ['Full scripting and storyboard', '2 shoot days', 'Hero film plus 6 cut-downs', 'Motion graphics', '2 rounds of revisions'],
+  },
+
+  // Branding
+  {
+    id: 'brand-starter', category: 'branding', name: 'Brand Starter', pricePence: 99500,
+    summary: 'The essentials to look consistent from day one.',
+    inclusions: ['Logo with variations', 'Colour palette', 'Typography', 'One-page brand sheet'],
+  },
+  {
+    id: 'brand-identity', category: 'branding', name: 'Brand Identity', pricePence: 249500, tag: 'Most popular',
+    summary: 'A complete visual identity, built on a half-day Brand DNA workshop.',
+    inclusions: ['Brand DNA workshop (half day)', 'Logo suite', 'Visual identity', 'Brand guidelines', 'Social media templates'],
+  },
+  {
+    id: 'brand-dna', category: 'branding', name: 'Brand DNA', pricePence: 499500,
+    summary: 'The full Brand DNA: strategy, voice and identity.',
+    inclusions: ['Full Brand DNA workshop and playbook', 'Positioning', 'Tone of voice', 'Full identity and guidelines', 'Stationery and templates'],
+  },
+];
+
+export const categoryOf = (p: Package) => CATEGORIES.find((c) => c.id === p.category)!;
+export const findPackage = (id: string) => PACKAGES.find((p) => p.id === id) ?? null;
+export const packagesIn = (categoryId: string) => PACKAGES.filter((p) => p.category === categoryId);
+
+/** 25% of the project price, rounded to whole pounds so the card and checkout read cleanly */
+export const depositPence = (p: Package) => Math.round((p.pricePence * DEPOSIT_PERCENT) / 100 / 100) * 100;
+export const balancePence = (p: Package) => p.pricePence - depositPence(p);
+
+export function gbp(pence: number): string {
+  return (pence / 100).toLocaleString('en-GB', {
+    style: 'currency',
+    currency: 'GBP',
+    minimumFractionDigits: pence % 100 ? 2 : 0,
+  });
+}

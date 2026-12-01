@@ -41,9 +41,8 @@ export function priceLabel(tier: Tier): string | null {
 let client: Stripe | null = null;
 export const stripe = () => (client ??= new Stripe(process.env.STRIPE_SECRET_KEY!));
 
-/** UK VAT at 20%, created once in the Stripe account and reused */
-async function vatRateId(): Promise<string> {
-  const inclusive = includesVat();
+/** UK VAT at 20%, created once in the Stripe account and reused. The products page passes false (prices ex VAT). */
+export async function vatRateId(inclusive = includesVat()): Promise<string> {
   const s = stripe();
   const existing = await s.taxRates.list({ active: true, limit: 100 });
   const match = existing.data.find(
