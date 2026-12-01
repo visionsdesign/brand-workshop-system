@@ -131,3 +131,15 @@
 .pk-onboard { display: flex; width: fit-content; margin-top: 14px; }
 .pk-discount { margin: 20px 0 0; padding: 12px 16px; border-radius: 10px; border: 1px solid rgba(126, 226, 160, 0.5); background: rgba(126, 226, 160, 0.08); font-size: 15px; color: rgba(255, 255, 255, 0.85); }
 .pk-discount strong { font-weight: 500; letter-spacing: 0.04em; }
+
+/* terms page */
+.pk-terms { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; font-weight: 300; line-height: 1.6; color: rgba(255, 255, 255, 0.85); }
+.pk-terms .pt-title { margin-top: 0; }
+.pk-terms h2 { margin: 40px 0 10px; font-weight: 400; font-size: 22px; color: #fff; }
+.pk-terms p, .pk-terms li { font-size: 16px; }
+.pk-terms ul { padding-left: 20px; margin: 0; }
+.pk-terms li { margin: 0 0 8px; }
+.pk-terms a { color: #fff; }
+.pk-terms-lead { margin: 24px 0 0; font-size: 18px !important; }
+.pk-draft { border-color: rgba(255, 176, 32, 0.6); background: rgba(255, 176, 32, 0.08); }
+.pk-tbc { padding: 1px 4px; border-radius: 4px; background: rgba(255, 176, 32, 0.22); color: #ffd27a; font-weight: 400; }
