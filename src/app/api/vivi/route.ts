@@ -73,7 +73,7 @@ export async function POST(req: Request) {
           ...FALLBACK,
           output_config: { effort: 'low' },
           cache_control: { type: 'ephemeral' },
-          system: body?.topic === 'packages' ? packagesViviSystem() : viviSystem(),
+          system: body?.topic === 'packages' ? packagesViviSystem(body?.packageId) : viviSystem(),
           messages: turns.map((t) => ({ role: t.role, content: t.content })),
         });
         let said = '';

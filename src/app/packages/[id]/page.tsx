@@ -1,0 +1,238 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import {
+  balancePence,
+  categoryOf,
+  depositPence,
+  findPackage,
+  gbp,
+  MIN_TERM_MONTHS,
+  packagesIn,
+  type Package,
+} from '@/lib/products/catalogue';
+import { billingNote, productsCanBuy } from '@/lib/products/checkout';
+import { CATEGORY_FAQS, DETAILS, PROCESS } from '@/lib/products/details';
+import { caseStudiesFor, testimonialsFor } from '@/lib/products/proof';
+import { productsBase } from '@/lib/products/request';
+import { ViviBubble } from '@/components/portal/ViviBubble';
+import { BuyButton } from '../BuyButton';
+import { generalFaqs, privacyUrl, termsUrl } from '../faqs';
+import '../packages.css';
+
+export const dynamic = 'force-dynamic';
+
+type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ cancelled?: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const p = findPackage((await params).id);
+  return {
+    title: p ? `${p.name} · ${categoryOf(p).name} · Visions Design` : 'Packages · Visions Design',
+    description: p?.summary,
+    robots: { index: false, follow: false },
+  };
+}
+
+const buyLabel = (p: Package) =>
+  categoryOf(p).billing === 'monthly' ? 'Start monthly plan' : `Pay ${gbp(depositPence(p))} deposit`;
+
+function Price({ p }: { p: Package }) {
+  return (
+    <p className="pk-price">
+      {gbp(p.pricePence)}
+      {categoryOf(p).billing === 'monthly' && <span>/mo</span>}
+    </p>
+  );
+}
+
+export default async function PackagePage({ params, searchParams }: Props) {
+  const p = findPackage((await params).id);
+  if (!p) notFound();
+  const { cancelled } = await searchParams;
+  const c = categoryOf(p);
+  const monthly = c.billing === 'monthly';
+  const base = await productsBase();
+  const home = base || '/';
+  const canBuy = productsCanBuy();
+  const detail = DETAILS[p.id];
+  const steps = PROCESS[c.id] ?? [];
+  const quotes = testimonialsFor(p.id, c.id);
+  const cases = caseStudiesFor(p.id, c.id);
+  const faqs = [...(detail?.faqs ?? []), ...(CATEGORY_FAQS[c.id] ?? [])];
+  const siblings = packagesIn(c.id);
+
+  return (
+    <main className="pt pk pk-pkg">
+      <header className="pt-bar pt-bar-solid pk-pkg-bar">
+        <Link href={`${base}/#${c.id}`}>← All packages</Link>
+        <Link href={home}>Visions Design</Link>
+      </header>
+
+      {cancelled && (
+        <p className="pt-note pk-cancelled" role="status">
+          Payment cancelled. Nothing has been charged, so you can try again whenever you&apos;re ready.
+        </p>
+      )}
+
+      <section className="pk-pkg-top">
+        <div className="pk-pkg-intro">
+          <p className="pt-eyebrow">
+            <Link href={`${base}/#${c.id}`}>{c.name}</Link>
+            <span aria-hidden> · </span>
+            {monthly ? `Monthly, ${MIN_TERM_MONTHS}-month minimum` : 'One-off project'}
+          </p>
+          <div className="pk-pkg-title">
+            <h1>{p.name}</h1>
+            {p.tag && <span className="pk-tag">{p.tag}</span>}
+          </div>
+          <p className="pk-pkg-summary">{p.summary}</p>
+          {detail?.forWho && (
+            <div className="pk-for">
+              <h2>Who it&apos;s for</h2>
+              <p>{detail.forWho}</p>
+            </div>
+          )}
+        </div>
+
+        <aside className="pt-tier pk-buybox" aria-label="Price and purchase">
+          <Price p={p} />
+          <p className="pk-billing">{billingNote(p)}</p>
+          <BuyButton packageId={p.id} enabled={canBuy} label={buyLabel(p)} />
+          <ul className="pk-assure">
+            {monthly ? (
+              <>
+                <li>Pay by Direct Debit or card</li>
+                <li>{MIN_TERM_MONTHS}-month minimum, then month to month</li>
+              </>
+            ) : (
+              <>
+                <li>{gbp(depositPence(p))} deposit today books your project</li>
+                <li>Balance of {gbp(balancePence(p))} + VAT invoiced later</li>
+              </>
+            )}
+            <li>Secure checkout by Stripe</li>
+            <li>Discount code? Add it on the payment page</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section className="pk-sec" aria-labelledby="incl-h">
+        <h2 id="incl-h">What&apos;s included</h2>
+        <ul className="pk-incl">
+          {p.inclusions.map((i) => <li key={i}>{i}</li>)}
+        </ul>
+      </section>
+
+      {steps.length > 0 && (
+        <section className="pk-sec" aria-labelledby="how-h">
+          <h2 id="how-h">How it works</h2>
+          <ol className="pk-process">
+            {steps.map((s) => (
+              <li key={s.title}>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {quotes.length > 0 && (
+        <section className="pk-sec" aria-labelledby="said-h">
+          <h2 id="said-h">What clients say</h2>
+          <div className="pk-quotes">
+            {quotes.map((t) => (
+              <figure key={t.name + t.quote.slice(0, 20)} className="pk-quote">
+                <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
+                <figcaption>
+                  <strong>{t.name}</strong>
+                  <span>{t.role}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {cases.length > 0 && (
+        <section className="pk-sec" aria-labelledby="work-h">
+          <h2 id="work-h">Recent work</h2>
+          <div className="pk-cases">
+            {cases.map((cs) => (
+              <article key={cs.client + cs.title} className="pk-case">
+                {cs.image && <img src={cs.image} alt="" loading="lazy" />}
+                <div>
+                  <p className="pk-case-client">{cs.client}</p>
+                  <h3>{cs.title}</h3>
+                  <p>{cs.summary}</p>
+                  {cs.result && <p className="pk-case-result">{cs.result}</p>}
+                  {cs.url && <a href={cs.url}>Read the case study</a>}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="pk-faq" aria-labelledby="faq-h">
+        <h2 id="faq-h">Questions</h2>
+        {faqs.map((f) => (
+          <details key={f.q}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+        {generalFaqs().filter((g) => !faqs.some((f) => f.q === g.q)).map((f) => (
+          <details key={f.q}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </section>
+
+      <section className="pk-sec pk-others" aria-labelledby="others-h">
+        <h2 id="others-h">Compare {c.name.toLowerCase()} packages</h2>
+        <div className="pk-mini">
+          {siblings.map((s) =>
+            s.id === p.id ? (
+              <div key={s.id} className="pk-mini-card is-current" aria-current="page">
+                <span className="pk-mini-name">{s.name}</span>
+                <Price p={s} />
+                <span className="pk-mini-note">You&apos;re viewing this</span>
+              </div>
+            ) : (
+              <Link key={s.id} href={`${base}/${s.id}`} className="pk-mini-card">
+                <span className="pk-mini-name">{s.name}</span>
+                <Price p={s} />
+                <span className="pk-mini-note">{s.summary}</span>
+              </Link>
+            ),
+          )}
+        </div>
+        <p className="pk-back">
+          <Link href={`${base}/#${c.id}`}>See all packages</Link>
+        </p>
+      </section>
+
+      <footer className="pt-foot pk-foot">
+        <span>© Visions Design</span>
+        {termsUrl() && <a href={termsUrl()}>Terms &amp; conditions</a>}
+        {privacyUrl() && <a href={privacyUrl()}>Privacy policy</a>}
+      </footer>
+
+      {/* Phones: the price and buy button stay in reach while reading */}
+      <div className="pk-stickybuy">
+        <div>
+          <span className="pk-stickybuy-name">{c.name}: {p.name}</span>
+          <span className="pk-stickybuy-price">
+            {gbp(p.pricePence)}
+            {monthly ? '/mo' : ''} + VAT
+          </span>
+        </div>
+        <BuyButton packageId={p.id} enabled={canBuy} label={monthly ? 'Start plan' : 'Pay deposit'} />
+      </div>
+
+      <ViviBubble topic="packages" packageId={p.id} />
+    </main>
+  );
+}

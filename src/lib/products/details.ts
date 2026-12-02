@@ -1,0 +1,169 @@
+// The extra detail shown on each package's own page (packages.visionsdesign.co.uk/<id>).
+// Prices and inclusions live in catalogue.ts; this file adds who each package is
+// for, how the work runs and the questions people ask. Draft copy: review before launch.
+// Keep answers to facts we stand behind. Anything not settled yet (notice periods,
+// refunds, exactly when a balance is due) points to the terms instead.
+
+export interface Faq {
+  q: string;
+  a: string;
+}
+
+export interface Step {
+  title: string;
+  text: string;
+}
+
+export interface PackageDetail {
+  /** One or two sentences: the business this package suits */
+  forWho: string;
+  /** Questions about this package only, shown before the category questions */
+  faqs?: Faq[];
+}
+
+export const DETAILS: Record<string, PackageDetail> = {
+  // Growth
+  'grow-local': {
+    forWho:
+      'Local businesses, trades and single-site services that win most of their work from people searching nearby.',
+  },
+  grow: {
+    forWho:
+      'Established businesses ready to grow enquiries steadily across the whole site, not just in their local area.',
+  },
+  'grow-plus': {
+    forWho:
+      'Businesses that want results sooner, with paid search working alongside SEO and content from the start.',
+    faqs: [
+      {
+        q: 'Is the Google Ads spend included?',
+        a: 'No. The package covers managing your ads. The ad spend itself is paid to Google separately, so you stay in control of how much you spend.',
+      },
+    ],
+  },
+
+  // Hosting
+  'essential-hosting': {
+    forWho:
+      'Businesses with a site they are happy to update themselves, who need it kept online, secure and backed up.',
+    faqs: [
+      {
+        q: 'What if I need a change made?',
+        a: 'We are happy to help. Changes on Essential Hosting are billed at our hourly rate, and we agree the work with you first. If you expect regular changes, the Care Plan includes an hour every month.',
+      },
+    ],
+  },
+  'care-plan': {
+    forWho:
+      'Most businesses: you would rather we kept the site updated and safe, with time each month for small changes.',
+  },
+  'dedicated-server': {
+    forWho:
+      'Busy or business-critical sites, such as shops and booking systems, that need their own server and a fast response.',
+  },
+
+  // Web
+  'web-launch': {
+    forWho:
+      'New and smaller businesses that need a professional, mobile-ready site quickly, without a bespoke design budget.',
+  },
+  'web-business': {
+    forWho: 'Growing businesses that need a site designed around them, with a blog they can keep up to date themselves.',
+  },
+  'web-pro': {
+    forWho: 'Businesses whose website needs to do more: take bookings, connect to a CRM or sell products online.',
+  },
+
+  // Video
+  'video-social': {
+    forWho: 'Businesses that want a set of short, scroll-stopping videos for their social channels.',
+  },
+  'video-brand-film': {
+    forWho: 'Businesses that want one strong film to tell their story on the website, plus cut-downs to share on social.',
+  },
+  'video-pro': {
+    forWho: 'Launches, campaigns and brands that need a fully scripted production with motion graphics.',
+  },
+
+  // Branding
+  'brand-starter': {
+    forWho: 'New businesses, or ones with a home-made logo, that need to look consistent from day one.',
+  },
+  'brand-identity': {
+    forWho: 'Businesses that have outgrown their look and want a full identity built on a clear brand strategy.',
+  },
+  'brand-dna': {
+    forWho:
+      'Businesses repositioning or scaling, that need their strategy, voice and identity agreed and written down in one place.',
+  },
+};
+
+/** How the work runs, from paying to delivery. One set per category. */
+export const PROCESS: Record<string, Step[]> = {
+  growth: [
+    { title: 'Sign up', text: 'Set up your monthly plan by Direct Debit or card. It takes a couple of minutes.' },
+    { title: 'Onboarding', text: 'Tell us about your business, goals and competitors, and give us access to your site and accounts.' },
+    { title: 'Plan', text: 'We review where you stand today and agree the priorities for your first months.' },
+    { title: 'Monthly work', text: 'We get on with the work every month and send you a report on what we did and what changed.' },
+  ],
+  hosting: [
+    { title: 'Sign up', text: 'Set up your monthly plan by Direct Debit or card. It takes a couple of minutes.' },
+    { title: 'Onboarding', text: 'Send us your domain and current hosting details through our onboarding form.' },
+    { title: 'Set up', text: 'We get in touch to plan the setup and agree when your site goes live with us.' },
+    { title: 'Looked after', text: 'We keep your site online, backed up and monitored, and you contact us whenever you need help.' },
+  ],
+  web: [
+    { title: 'Book', text: 'Pay the deposit to book your project and secure your place in our schedule.' },
+    { title: 'Onboarding and kickoff', text: 'Share your content, brand assets and goals, then we meet to agree the plan.' },
+    { title: 'Design', text: 'We design your site and refine it with you over the revision rounds in your package.' },
+    { title: 'Build and launch', text: 'We build, test and launch the site. The balance is invoiced as set out in our terms.' },
+  ],
+  video: [
+    { title: 'Book', text: 'Pay the deposit to book your project and secure your shoot dates.' },
+    { title: 'Plan', text: 'We agree the ideas, locations and people, and script the film where your package includes it.' },
+    { title: 'Shoot', text: 'Our crew films on the day or days in your package.' },
+    { title: 'Edit and deliver', text: 'We edit, refine with your feedback and deliver files ready to post. The balance is invoiced as set out in our terms.' },
+  ],
+  branding: [
+    { title: 'Book', text: 'Pay the deposit to book your project and secure your place in our schedule.' },
+    { title: 'Discovery', text: 'We get to know your business, through the Brand DNA workshop on Brand Identity and Brand DNA.' },
+    { title: 'Design', text: 'We develop your identity and refine it with you.' },
+    { title: 'Hand over', text: 'You get your final files and guidelines, ready to use. The balance is invoiced as set out in our terms.' },
+  ],
+};
+
+/** Questions that apply to every package in a category */
+export const CATEGORY_FAQS: Record<string, Faq[]> = {
+  growth: [
+    {
+      q: 'How soon will I see results?',
+      a: 'SEO and content build over months rather than weeks, which is why growth plans run for at least 12 months. Your monthly report shows what we did and how things are moving.',
+    },
+    {
+      q: 'Do I need a new website first?',
+      a: 'Not usually. We work with the site you have. If something is holding it back, we will tell you and explain the options.',
+    },
+  ],
+  web: [
+    {
+      q: 'What do I need to give you?',
+      a: 'Your logo and brand assets, your content (or help from us writing it, where your package includes copy), and quick feedback at each stage. Timescales depend on getting these on time.',
+    },
+    {
+      q: 'Can I add hosting?',
+      a: 'Yes. Most clients pair a new site with the Care Plan, so it stays updated and secure after launch.',
+    },
+  ],
+  video: [
+    {
+      q: 'Where do you film?',
+      a: 'Usually at your premises or another location we agree with you during planning.',
+    },
+  ],
+  branding: [
+    {
+      q: 'Will I own the final logo and files?',
+      a: 'Yes. Once the project is paid in full, the final deliverables are yours. The details are in our terms.',
+    },
+  ],
+};

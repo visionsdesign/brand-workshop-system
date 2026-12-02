@@ -1,6 +1,7 @@
 // Saved ViVi conversations for the team area. Supabase when configured,
 // otherwise .data/vivi.json on this machine.
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { findPackage } from '@/lib/products/catalogue';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { portalStore } from './store';
@@ -35,6 +36,11 @@ export async function describePage(path: unknown): Promise<{ page: string; works
   if (p === '/buy/self-serve') return { page: 'Buy: Self-serve', workshopId: null };
   if (p === '/packages') return { page: 'Packages page', workshopId: null };
   if (p === '/packages/success') return { page: 'Packages: thank you', workshopId: null };
+  const pkg = p.match(/^\/packages\/([a-z0-9-]+)$/);
+  if (pkg) {
+    const found = findPackage(pkg[1]);
+    if (found) return { page: `Packages: ${found.name}`, workshopId: null };
+  }
   const m = p.match(/^\/start\/([A-Za-z0-9_-]+)(\/booked)?$/);
   if (m) {
     const w = await portalStore().getByToken(m[1]);

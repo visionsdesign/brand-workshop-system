@@ -12,6 +12,7 @@ import {
   PACKAGES,
   VAT_PERCENT,
 } from './catalogue';
+import { DETAILS } from './details';
 
 const essential = findPackage('essential-hosting')!;
 const care = findPackage('care-plan')!;
@@ -73,7 +74,15 @@ function catalogueBlock(): string {
   }).join('\n\n');
 }
 
-export function packagesViviSystem(): string {
+/** What ViVi knows about the page the visitor is on, so "is this right for me?" has context */
+function viewing(packageId: unknown): string {
+  const p = typeof packageId === 'string' ? findPackage(packageId) : null;
+  if (!p) return '';
+  const forWho = DETAILS[p.id]?.forWho;
+  return `\n\n<current_page>The visitor is on the ${p.name} package page (${CATEGORIES.find((c) => c.id === p.category)?.name}). When they say "this package" they mean ${p.name}.${forWho ? ` Who it's for: ${forWho}` : ''}</current_page>`;
+}
+
+export function packagesViviSystem(packageId?: unknown): string {
   return `You are ViVi, the friendly AI assistant for Visions Design, a UK brand and marketing agency. You are chatting with a visitor on the Visions packages page, which sells fixed-price packages online. Help them understand the packages, choose the right one, and understand how paying works.
 
 How to reply:
@@ -103,6 +112,6 @@ ${catalogueBlock()}
 
 <common_questions>
 ${PACKAGES_VIVI_FAQ.map((f) => `Q: ${f.q}\nA: ${f.a.join(' ')}`).join('\n\n')}
-</common_questions>`;
+</common_questions>${viewing(packageId)}`;
 }
 

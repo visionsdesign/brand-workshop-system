@@ -65,7 +65,7 @@ export async function createProductCheckout(p: Package, origin: string, base: st
     ...(requireTerms() ? { consent_collection: { terms_of_service: 'required' as const } } : {}),
     metadata,
     success_url: `${origin}${base}/success?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${origin}${base}/?cancelled=${p.id}#${p.id}`,
+    cancel_url: `${origin}${base}/${p.id}?cancelled=1`,
   };
 
   const taxRate = await vatRateId(false);

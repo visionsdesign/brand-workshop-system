@@ -17,7 +17,7 @@ const MAX_CHARS = 600;
  * with a rotating "Ask me anything" ring. Sample questions are answered
  * instantly; anything else (and any follow-up) goes to ViVi's AI chat.
  */
-export function ViviBubble({ topic = 'workshop' }: { topic?: ViviTopic }) {
+export function ViviBubble({ topic = 'workshop', packageId }: { topic?: ViviTopic; packageId?: string }) {
   const faq = topic === 'packages' ? PACKAGES_VIVI_FAQ : VIVI_FAQ;
   const [open, setOpen] = useState(false);
   const [turns, setTurns] = useState<ChatTurn[]>([]);
@@ -68,7 +68,7 @@ export function ViviBubble({ topic = 'workshop' }: { topic?: ViviTopic }) {
       const r = await fetch('/api/vivi', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ turns: next, conversationId: conversationId.current, page: pagePath(topic), topic }),
+        body: JSON.stringify({ turns: next, conversationId: conversationId.current, page: pagePath(topic), topic, packageId }),
       });
       if (!r.ok || !r.body) {
         setTurns(next.slice(0, -1));

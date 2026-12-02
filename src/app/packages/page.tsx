@@ -1,16 +1,9 @@
 import type { Metadata } from 'next';
-import {
-  CATEGORIES,
-  depositPence,
-  DEPOSIT_PERCENT,
-  findPackage,
-  gbp,
-  MIN_TERM_MONTHS,
-  packagesIn,
-  VAT_PERCENT,
-} from '@/lib/products/catalogue';
-import { billingNote, productsCanBuy } from '@/lib/products/checkout';
-import { BuyButton } from './BuyButton';
+import Link from 'next/link';
+import { CATEGORIES, DEPOSIT_PERCENT, findPackage, gbp, MIN_TERM_MONTHS, packagesIn } from '@/lib/products/catalogue';
+import { billingNote } from '@/lib/products/checkout';
+import { productsBase } from '@/lib/products/request';
+import { generalFaqs, privacyUrl, termsUrl } from './faqs';
 import { ViviBubble } from '@/components/portal/ViviBubble';
 import './packages.css';
 
@@ -23,81 +16,10 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const callUrl = () => process.env.PRODUCTS_CALL_URL || '';
-const termsUrl = () => process.env.PRODUCTS_TERMS_URL || '';
-const privacyUrl = () => process.env.PRODUCTS_PRIVACY_URL || '';
-
-function faqs(): { q: string; a: React.ReactNode }[] {
-  const call = callUrl();
-  return [
-    {
-      q: 'How does payment work?',
-      a: (
-        <>
-          Growth and Hosting are monthly, collected by Direct Debit (or card if you prefer). Web, Video and Branding
-          projects are booked with a {DEPOSIT_PERCENT}% deposit today, and we invoice the balance later. Every payment
-          goes through Stripe, so we never see your card or bank details.
-        </>
-      ),
-    },
-    {
-      q: 'Is there a minimum term?',
-      a: (
-        <>
-          Monthly packages run for at least {MIN_TERM_MONTHS} months, then carry on month to month until you ask us to
-          stop. The full terms are in our T&amp;Cs.
-        </>
-      ),
-    },
-    {
-      q: 'Can I cancel?',
-      a: (
-        <>
-          After the first {MIN_TERM_MONTHS} months, yes. Just let us know. Cancelling inside the minimum term is
-          covered in our T&amp;Cs, so please read those before you sign up.
-        </>
-      ),
-    },
-    {
-      q: 'What happens after I pay?',
-      a: (
-        <>
-          You&apos;ll get a receipt straight away and a link to our onboarding form, which collects your access
-          details, brand assets and goals. Our team will then be in touch: for monthly packages we start your first
-          month&apos;s work; for projects we book a kickoff call.
-        </>
-      ),
-    },
-    {
-      q: 'I have a discount code. Where do I use it?',
-      a: (
-        <>
-          Press Buy on your package, then choose &ldquo;Add promotion code&rdquo; (&ldquo;Add code&rdquo; on a phone)
-          on the payment page. The discount shows before you pay. On projects, a percentage code also comes off the balance we invoice later.
-        </>
-      ),
-    },
-    {
-      q: 'Do prices include VAT?',
-      a: <>No. Prices are shown without VAT, and {VAT_PERCENT}% VAT is added at checkout. You&apos;ll get a VAT invoice by email.</>,
-    },
-    {
-      q: 'Not sure which package is right?',
-      a: call ? (
-        <>
-          <a href={call}>Book a quick call</a> and we&apos;ll point you to the right one, or shape something around you.
-        </>
-      ) : (
-        <>Reply to the email we sent you with this link, and we&apos;ll point you to the right one or shape something around you.</>
-      ),
-    },
-  ];
-}
-
 export default async function Packages({ searchParams }: { searchParams: Promise<{ cancelled?: string }> }) {
   const { cancelled } = await searchParams;
   const cancelledPkg = cancelled ? findPackage(cancelled) : null;
-  const canBuy = productsCanBuy();
+  const base = await productsBase();
   const care = findPackage('care-plan')!;
   const essential = findPackage('essential-hosting')!;
 
@@ -145,7 +67,9 @@ export default async function Packages({ searchParams }: { searchParams: Promise
             {packagesIn(c.id).map((p) => (
               <article className="pt-tier pk-card" id={p.id} key={p.id}>
                 <div className="pk-card-top">
-                  <h3>{p.name}</h3>
+                  <h3>
+                    <Link href={`${base}/${p.id}`}>{p.name}</Link>
+                  </h3>
                   {p.tag && <span className="pk-tag">{p.tag}</span>}
                 </div>
                 <p className="pt-tier-lead">{p.summary}</p>
@@ -154,12 +78,13 @@ export default async function Packages({ searchParams }: { searchParams: Promise
                   {c.billing === 'monthly' && <span>/mo</span>}
                 </p>
                 <p className="pk-billing">{billingNote(p)}</p>
-                <ul>{p.inclusions.map((i) => <li key={i}>{i}</li>)}</ul>
-                <BuyButton
-                  packageId={p.id}
-                  enabled={canBuy}
-                  label={c.billing === 'monthly' ? 'Start monthly plan' : `Pay ${gbp(depositPence(p))} deposit`}
-                />
+                <ul>
+                  {p.inclusions.slice(0, 3).map((i) => <li key={i}>{i}</li>)}
+                  {p.inclusions.length > 3 && <li className="pk-more">+ {p.inclusions.length - 3} more included</li>}
+                </ul>
+                <Link className="pt-btn pk-details-btn" href={`${base}/${p.id}`} aria-label={`See details: ${p.name}`}>
+                  See details
+                </Link>
               </article>
             ))}
           </div>
@@ -186,7 +111,7 @@ export default async function Packages({ searchParams }: { searchParams: Promise
 
       <section className="pk-faq" aria-labelledby="faq-h">
         <h2 id="faq-h">Questions</h2>
-        {faqs().map((f) => (
+        {generalFaqs().map((f) => (
           <details key={f.q}>
             <summary>{f.q}</summary>
             <p>{f.a}</p>
