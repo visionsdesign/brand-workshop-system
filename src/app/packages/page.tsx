@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { CATEGORIES, categoryOf, DEPOSIT_PERCENT, findPackage, gbp, MIN_TERM_MONTHS, packagesIn } from '@/lib/products/catalogue';
+import { CATEGORIES, categoryOf, DEPOSIT_PERCENT, findPackage, gbp, minTermOfCategory, packagesIn } from '@/lib/products/catalogue';
 import { billingNote } from '@/lib/products/checkout';
 import {
   BUNDLES,
@@ -110,7 +110,7 @@ export default async function Packages({ searchParams }: { searchParams: Promise
             <h2 id={`${c.id}-h`}>{c.name}</h2>
             <p>{c.lead}</p>
             <span className="pt-pill">
-              {c.billing === 'monthly' ? `Monthly · ${MIN_TERM_MONTHS}-month minimum` : `Project · ${DEPOSIT_PERCENT}% deposit`}
+              {c.billing === 'monthly' ? `Monthly · ${minTermOfCategory(c)}-month minimum` : `Project · ${DEPOSIT_PERCENT}% deposit`}
             </span>
           </div>
           <div className="pk-cards">

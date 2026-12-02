@@ -7,7 +7,7 @@ import {
   depositPence,
   findPackage,
   gbp,
-  MIN_TERM_MONTHS,
+  minTerm,
   packagesIn,
   type Package,
 } from '@/lib/products/catalogue';
@@ -93,7 +93,7 @@ export default async function PackagePage({ params, searchParams }: Props) {
           <p className="pt-eyebrow">
             <Link href={`${base}/#${c.id}`}>{c.name}</Link>
             <span aria-hidden> · </span>
-            {monthly ? `Monthly, ${MIN_TERM_MONTHS}-month minimum` : 'One-off project'}
+            {monthly ? `Monthly, ${minTerm(p)}-month minimum` : 'One-off project'}
           </p>
           <div className="pk-pkg-title">
             <h1>{p.name}</h1>
@@ -116,7 +116,7 @@ export default async function PackagePage({ params, searchParams }: Props) {
             {monthly ? (
               <>
                 <li>Pay by Direct Debit or card</li>
-                <li>{MIN_TERM_MONTHS}-month minimum, then month to month</li>
+                <li>{minTerm(p)}-month minimum, then month to month</li>
               </>
             ) : (
               <>

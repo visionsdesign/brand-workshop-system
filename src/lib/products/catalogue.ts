@@ -9,6 +9,8 @@ export interface Category {
   name: string;
   billing: Billing;
   lead: string;
+  /** Monthly categories: overrides MIN_TERM_MONTHS */
+  minTermMonths?: number;
 }
 
 export interface Package {
@@ -24,8 +26,10 @@ export interface Package {
   tag?: string;
 }
 
-/** Recurring packages run for at least this many months */
+/** Recurring packages run for at least this many months, unless their category sets its own */
 export const MIN_TERM_MONTHS = 12;
+/** Retainers have a shorter minimum term */
+export const RETAINER_MIN_TERM_MONTHS = 3;
 /** One-off projects are booked with this share of the price */
 export const DEPOSIT_PERCENT = 25;
 export const VAT_PERCENT = 20;
@@ -33,7 +37,7 @@ export const VAT_PERCENT = 20;
 export const CATEGORIES: Category[] = [
   { id: 'growth', name: 'Growth', billing: 'monthly', lead: 'Get found, get chosen. Monthly SEO, content and ads to bring in more of the right enquiries.' },
   { id: 'hosting', name: 'Hosting', billing: 'monthly', lead: 'Fast, secure UK hosting for your website, with as much or as little looking after as you need.' },
-  { id: 'retainers', name: 'Retainers', billing: 'monthly', lead: 'Your design and development team on standby: a set number of hours every month for whatever your brand and website need next.' },
+  { id: 'retainers', name: 'Retainers', billing: 'monthly', minTermMonths: RETAINER_MIN_TERM_MONTHS, lead: 'Your design and development team on standby: a set number of hours every month for whatever your brand and website need next.' },
   { id: 'web', name: 'Web', billing: 'project', lead: 'A new website, designed and built by our team, from a sharp five-page site to a full bespoke build.' },
   { id: 'video', name: 'Video', billing: 'project', lead: 'Video that people watch to the end, from a half-day social shoot to a scripted brand film.' },
   { id: 'branding', name: 'Branding', billing: 'project', lead: 'A brand that looks and sounds like you, from a logo and palette to the full Brand DNA.' },
@@ -162,6 +166,9 @@ export const PACKAGES: Package[] = [
 ];
 
 export const categoryOf = (p: Package) => CATEGORIES.find((c) => c.id === p.category)!;
+/** The minimum term for a monthly category or package, in months */
+export const minTermOfCategory = (c: Category) => c.minTermMonths ?? MIN_TERM_MONTHS;
+export const minTerm = (p: Package) => minTermOfCategory(categoryOf(p));
 export const findPackage = (id: string) => PACKAGES.find((p) => p.id === id) ?? null;
 export const packagesIn = (categoryId: string) => PACKAGES.filter((p) => p.category === categoryId);
 

@@ -1,4 +1,4 @@
-import { DEPOSIT_PERCENT, MIN_TERM_MONTHS, VAT_PERCENT } from '@/lib/products/catalogue';
+import { DEPOSIT_PERCENT, MIN_TERM_MONTHS, RETAINER_MIN_TERM_MONTHS, VAT_PERCENT } from '@/lib/products/catalogue';
 
 // Questions that apply to every package, shown on the overview and on each package page.
 
@@ -23,8 +23,9 @@ export function generalFaqs(): { q: string; a: React.ReactNode }[] {
       q: 'Is there a minimum term?',
       a: (
         <>
-          Monthly packages run for at least {MIN_TERM_MONTHS} months, then carry on month to month until you ask us to
-          stop. The full terms are in our T&amp;Cs.
+          Growth and Hosting run for at least {MIN_TERM_MONTHS} months, and Retainers for at least{' '}
+          {RETAINER_MIN_TERM_MONTHS}. After that they carry on month to month until you ask us to stop. The full terms
+          are in our T&amp;Cs.
         </>
       ),
     },
@@ -32,7 +33,8 @@ export function generalFaqs(): { q: string; a: React.ReactNode }[] {
       q: 'Can I cancel?',
       a: (
         <>
-          After the first {MIN_TERM_MONTHS} months, yes. Just let us know. Cancelling inside the minimum term is
+          After the minimum term ({MIN_TERM_MONTHS} months, or {RETAINER_MIN_TERM_MONTHS} for Retainers), yes. Just let
+          us know. Cancelling inside the minimum term is
           covered in our T&amp;Cs, so please read those before you sign up.
         </>
       ),

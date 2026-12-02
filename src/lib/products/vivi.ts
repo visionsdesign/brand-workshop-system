@@ -9,6 +9,8 @@ import {
   findPackage,
   gbp,
   MIN_TERM_MONTHS,
+  minTerm,
+  RETAINER_MIN_TERM_MONTHS,
   PACKAGES,
   VAT_PERCENT,
 } from './catalogue';
@@ -37,7 +39,7 @@ export const PACKAGES_VIVI_FAQ: { q: string; a: string[] }[] = [
   {
     q: 'How does payment work?',
     a: [
-      `Growth, Hosting and Retainers are monthly, paid by Direct Debit or card, with a ${MIN_TERM_MONTHS}-month minimum term.`,
+      `Growth, Hosting and Retainers are monthly, paid by Direct Debit or card. Growth and Hosting have a ${MIN_TERM_MONTHS}-month minimum term, and Retainers ${RETAINER_MIN_TERM_MONTHS} months.`,
       `Web, Video, Branding and Culture projects are booked with a ${DEPOSIT_PERCENT}% deposit at checkout, and we invoice the balance later. Prices are shown without VAT, and ${VAT_PERCENT}% VAT is added at checkout. Payments go through Stripe, so we never see your card or bank details.`,
     ],
   },
@@ -51,7 +53,7 @@ export const PACKAGES_VIVI_FAQ: { q: string; a: string[] }[] = [
   {
     q: 'Is there a minimum term?',
     a: [
-      `Monthly packages run for at least ${MIN_TERM_MONTHS} months, then carry on month to month until you ask us to stop.`,
+      `Growth and Hosting run for at least ${MIN_TERM_MONTHS} months, and Retainers for at least ${RETAINER_MIN_TERM_MONTHS}. After that they carry on month to month until you ask us to stop.`,
       'Projects have no term: you pay the deposit to book, then the balance. The full details are in our terms.',
     ],
   },
@@ -86,7 +88,7 @@ function catalogueBlock(): string {
     const lines = PACKAGES.filter((p) => p.category === c.id).map((p) => {
       const price =
         c.billing === 'monthly'
-          ? `${gbp(p.pricePence)} a month + VAT, ${MIN_TERM_MONTHS}-month minimum`
+          ? `${gbp(p.pricePence)} a month + VAT, ${minTerm(p)}-month minimum`
           : `${gbp(p.pricePence)} + VAT, ${gbp(depositPence(p))} deposit at checkout`;
       return `- ${p.name}${p.tag ? ` (${p.tag})` : ''}: ${price}. ${p.summary} Includes: ${p.inclusions.join('; ')}.`;
     });
@@ -128,7 +130,7 @@ ${bundlesBlock()}
 
 <how_buying_works>
 - Prices are shown without VAT; ${VAT_PERCENT}% UK VAT is added at checkout, and a VAT invoice or receipt is emailed.
-- Growth, Hosting and Retainers: monthly subscription, paid by Direct Debit (card also accepted), ${MIN_TERM_MONTHS}-month minimum term, then month to month.
+- Growth, Hosting and Retainers: monthly subscription, paid by Direct Debit (card also accepted), then month to month after the minimum term: ${MIN_TERM_MONTHS} months for Growth and Hosting, ${RETAINER_MIN_TERM_MONTHS} months for Retainers.
 - Web, Video, Branding and Culture: a ${DEPOSIT_PERCENT}% deposit at checkout books the project; Visions invoices the balance later.
 - Checkout is on Stripe's secure payment page. Stripe collects name, email, billing address and company name.
 - Discount codes: on the payment page, choose "Add promotion code" ("Add code" on a phone). On projects, a percentage code also comes off the balance.

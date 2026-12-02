@@ -1,5 +1,5 @@
 // Stripe Checkout for the products page.
-//   Growth, Hosting, Retainers → a monthly subscription (12-month minimum in the T&Cs)
+//   Growth, Hosting, Retainers → a monthly subscription (12-month minimum, 3 for Retainers)
 //   Web, Video, Brand, Culture → a one-off payment of the 25% deposit; the balance is invoiced later
 // Payment methods come from the Stripe dashboard, so Bacs Direct Debit appears
 // at checkout as soon as it is switched on there (Settings → Payment methods).
@@ -12,6 +12,7 @@ import {
   DEPOSIT_PERCENT,
   gbp,
   MIN_TERM_MONTHS,
+  minTerm,
   type Package,
 } from './catalogue';
 import {
@@ -37,7 +38,7 @@ const requireTerms = () => process.env.PRODUCTS_REQUIRE_TERMS === 'true';
 
 export function billingNote(p: Package): string {
   return categoryOf(p).billing === 'monthly'
-    ? `+ VAT, ${MIN_TERM_MONTHS}-month minimum`
+    ? `+ VAT, ${minTerm(p)}-month minimum`
     : `+ VAT. ${gbp(depositPence(p))} deposit today`;
 }
 
@@ -53,7 +54,7 @@ export async function createProductCheckout(p: Package, origin: string, base: st
     ...(monthly ? {} : { depositPence: String(depositPence(p)), balancePence: String(balancePence(p)) }),
   };
   const submitMessage = monthly
-    ? `${gbp(p.pricePence)} + VAT a month on a ${MIN_TERM_MONTHS}-month minimum term, then monthly.`
+    ? `${gbp(p.pricePence)} + VAT a month on a ${minTerm(p)}-month minimum term, then monthly.`
     : `This is the ${DEPOSIT_PERCENT}% deposit that books your project. We'll invoice the balance (${gbp(balancePence(p))} + VAT before any discount) later.`;
 
   const common = commonParams({ metadata, submitMessage, origin, base, cancelPath: p.id });
@@ -74,7 +75,7 @@ export async function createProductCheckout(p: Package, origin: string, base: st
             },
           },
         ],
-        subscription_data: { description: `${name}, ${MIN_TERM_MONTHS}-month minimum term`, metadata },
+        subscription_data: { description: `${name}, ${minTerm(p)}-month minimum term`, metadata },
       })
     : await stripe().checkout.sessions.create({
         ...common,

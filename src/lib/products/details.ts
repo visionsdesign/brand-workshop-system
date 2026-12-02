@@ -204,7 +204,7 @@ export const CATEGORY_FAQS: Record<string, Faq[]> = {
     },
     {
       q: 'Is there a minimum term?',
-      a: 'Yes, 12 months, then the plan carries on month to month until you ask us to stop. The details are in our terms.',
+      a: 'Yes, 3 months, then the plan carries on month to month until you ask us to stop. The details are in our terms.',
     },
   ],
   web: [
