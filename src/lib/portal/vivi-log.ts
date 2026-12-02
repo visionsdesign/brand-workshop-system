@@ -2,6 +2,7 @@
 // otherwise .data/vivi.json on this machine.
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { findPackage } from '@/lib/products/catalogue';
+import { bundleTitle, findBundle } from '@/lib/products/bundles';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { portalStore } from './store';
@@ -40,6 +41,8 @@ export async function describePage(path: unknown): Promise<{ page: string; works
   if (pkg) {
     const found = findPackage(pkg[1]);
     if (found) return { page: `Packages: ${found.name}`, workshopId: null };
+    const bundle = findBundle(pkg[1]);
+    if (bundle) return { page: `Packages: ${bundleTitle(bundle)}`, workshopId: null };
   }
   const m = p.match(/^\/start\/([A-Za-z0-9_-]+)(\/booked)?$/);
   if (m) {

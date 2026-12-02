@@ -9,6 +9,15 @@ import { after } from 'next/server';
 import type Stripe from 'stripe';
 import { stripe } from '@/lib/portal/payments';
 import { categoryOf, findPackage, gbp } from './catalogue';
+import { bundleMonthly, bundleTitle, findBundle } from './bundles';
+
+/** What was bought, in words: "Web: Business" or "Momentum bundle" */
+export function productLabel(id: string): string | null {
+  const pkg = findPackage(id);
+  if (pkg) return `${categoryOf(pkg).name}: ${pkg.name}`;
+  const b = findBundle(id);
+  return b ? bundleTitle(b) : null;
+}
 
 export interface Purchase {
   id: string;
@@ -33,6 +42,9 @@ export interface Purchase {
   discountPence: number;
   /** Set for percentage codes, so the balance invoice can carry the same discount */
   discountPercent: number | null;
+  /** Bundles: the monthly plans' total, ex VAT, and when they start (from Stripe, not stored) */
+  bundleMonthlyPence?: number;
+  bundleMonthlyStarts?: string;
   createdAt: string;
 }
 
@@ -70,24 +82,35 @@ function describeCoupon(c: Stripe.Coupon | null, monthly: boolean): string | nul
 }
 
 function fromSession(s: Stripe.Checkout.Session): Purchase | null {
-  const pkg = findPackage(s.metadata?.package ?? '');
-  if (!pkg) return null;
+  const id = s.metadata?.package ?? '';
+  const pkg = findPackage(id);
+  const bundle = pkg ? null : findBundle(id);
+  if (!pkg && !bundle) return null;
+  const billing = pkg ? categoryOf(pkg).billing : 'project';
   const company = s.custom_fields?.find((f) => f.key === 'company')?.text?.value || s.customer_details?.name || '';
+  const startDays = Number(s.metadata?.monthlyStartDays ?? 0);
   return {
     id: randomUUID(),
     stripeSessionId: s.id,
-    packageId: pkg.id,
-    billing: categoryOf(pkg).billing,
+    packageId: id,
+    billing,
     company,
     contactName: s.customer_details?.name || '',
     contactEmail: s.customer_details?.email || '',
     amountPence: s.amount_total ?? 0,
-    totalPence: pkg.pricePence,
+    totalPence: pkg ? pkg.pricePence : bundle!.projectPricePence,
     balancePence: s.metadata?.balancePence ? Number(s.metadata.balancePence) : null,
     paymentStatus: s.payment_status,
     stripeCustomerId: idOf(s.customer),
     stripeSubscriptionId: idOf(s.subscription),
-    ...discountOf(s, categoryOf(pkg).billing === 'monthly'),
+    // A bundle's code is described against today's deposit, like a project
+    ...discountOf(s, billing === 'monthly'),
+    ...(bundle
+      ? {
+          bundleMonthlyPence: Number(s.metadata?.monthlyPence ?? 0),
+          bundleMonthlyStarts: new Date((s.created + startDays * 86400) * 1000).toISOString(),
+        }
+      : {}),
     createdAt: new Date().toISOString(),
   };
 }
@@ -205,13 +228,17 @@ async function slack(body: unknown) {
 }
 
 function notifyPurchase(p: Purchase) {
-  const pkg = findPackage(p.packageId)!;
-  const cat = categoryOf(pkg);
-  const what = `${cat.name}: ${pkg.name}`;
+  const pkg = findPackage(p.packageId);
+  const bundle = pkg ? null : findBundle(p.packageId);
+  const what = productLabel(p.packageId) ?? p.packageId;
   const who = `*${plain(p.company || p.contactName || 'New client')}*`;
-  const type =
-    p.billing === 'monthly'
-      ? `Recurring, ${gbp(pkg.pricePence)}/mo + VAT`
+  const type = bundle
+    ? [
+        `Deposit paid. Balance to invoice: ${gbp(balanceDue(p) ?? 0)} + VAT`,
+        `Monthly: ${bundleMonthly(bundle).map((m) => m.name).join(' + ')}, ${gbp(p.bundleMonthlyPence ?? 0)}/mo + VAT from ${ukDate(p.bundleMonthlyStarts)}`,
+      ].join('\n')
+    : p.billing === 'monthly'
+      ? `Recurring, ${gbp(pkg!.pricePence)}/mo + VAT`
       : `Deposit paid. Balance to invoice: ${gbp(balanceDue(p) ?? 0)} + VAT`;
   const status = p.paymentStatus === 'paid' ? 'Paid' : 'Direct Debit set up, payment pending';
   const text = `New purchase: ${who} bought ${what}`;
@@ -241,6 +268,9 @@ function notifyPurchase(p: Purchase) {
     }).catch((err) => console.error('Slack purchase notification failed', err)),
   );
 }
+
+export const ukDate = (iso?: string) =>
+  iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : 'launch';
 
 function notifyFailed(sessionId: string) {
   after(() =>

@@ -288,3 +288,29 @@ a.pk-mini-card:hover { border-color: rgba(255, 255, 255, 0.5); background: rgba(
 
 .pk-quote-src { margin-top: 4px; font-size: 12px; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.45) !important; }
 .pk-case a { color: #fff; }
+
+/* bundles */
+.pk-save { margin: -12px 0 18px; font-size: 14px; color: rgba(126, 226, 160, 0.95); }
+.pk-buybox .pk-save { margin: -16px 0 20px; }
+.pk-bundle-card ul li { display: flex; gap: 10px; align-items: baseline; }
+.pk-bundle-cat { flex: none; min-width: 72px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
+.pk-bundle-parts { display: grid; gap: 16px; }
+.pk-bundle-part {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 32px;
+  padding: 28px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+}
+.pk-bundle-part-head { display: grid; gap: 6px; align-content: start; }
+.pk-bundle-part h3 { margin: 0; font-weight: 300; font-size: 30px; letter-spacing: -0.02em; }
+.pk-bundle-part h3 a { color: #fff; text-decoration: none; }
+.pk-bundle-part h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.pk-bundle-part-head p { margin: 0; color: rgba(255, 255, 255, 0.65); font-size: 15px; }
+.pk-bundle-part .pk-incl li { font-size: 16px; padding: 12px 0 12px 30px; }
+.pk-mini-price { font-size: 24px; font-weight: 300; letter-spacing: -0.02em; }
+@media (max-width: 900px) {
+  .pk-bundle-part { grid-template-columns: 1fr; gap: 16px; padding: 22px; }
+}

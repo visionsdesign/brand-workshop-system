@@ -13,6 +13,15 @@ import {
   VAT_PERCENT,
 } from './catalogue';
 import { DETAILS } from './details';
+import {
+  BUNDLES,
+  bundleDepositPence,
+  bundleMonthlyPence,
+  bundlePackages,
+  bundleSavingPence,
+  bundleTitle,
+  findBundle,
+} from './bundles';
 
 const essential = findPackage('essential-hosting')!;
 const care = findPackage('care-plan')!;
@@ -61,6 +70,17 @@ export const PACKAGES_VIVI_FAQ: { q: string; a: string[] }[] = [
   },
 ];
 
+function bundlesBlock(): string {
+  return BUNDLES.map(
+    (b) =>
+      `- ${bundleTitle(b)}${b.tag ? ` (${b.tag})` : ''}: ${bundlePackages(b).map((p) => p.name).join(' + ')}. ` +
+      `${gbp(b.projectPricePence)} + VAT for the projects (saves ${gbp(bundleSavingPence(b))} on buying them separately), ` +
+      `${gbp(bundleDepositPence(b))} deposit at checkout` +
+      (bundleMonthlyPence(b) ? `, then ${gbp(bundleMonthlyPence(b))} a month + VAT for the monthly plans, starting ${b.monthlyStartDays} days after purchase (around launch), ${MIN_TERM_MONTHS}-month minimum` : '') +
+      `. ${b.summary} For: ${b.forWho}`,
+  ).join('\n');
+}
+
 function catalogueBlock(): string {
   return CATEGORIES.map((c) => {
     const lines = PACKAGES.filter((p) => p.category === c.id).map((p) => {
@@ -77,6 +97,8 @@ function catalogueBlock(): string {
 /** What ViVi knows about the page the visitor is on, so "is this right for me?" has context */
 function viewing(packageId: unknown): string {
   const p = typeof packageId === 'string' ? findPackage(packageId) : null;
+  const b = !p && typeof packageId === 'string' ? findBundle(packageId) : null;
+  if (b) return `\n\n<current_page>The visitor is on the ${bundleTitle(b)} page. When they say "this bundle" they mean the ${bundleTitle(b)}. Who it's for: ${b.forWho}</current_page>`;
   if (!p) return '';
   const forWho = DETAILS[p.id]?.forWho;
   return `\n\n<current_page>The visitor is on the ${p.name} package page (${CATEGORIES.find((c) => c.id === p.category)?.name}). When they say "this package" they mean ${p.name}.${forWho ? ` Who it's for: ${forWho}` : ''}</current_page>`;
@@ -98,6 +120,11 @@ How to reply:
 <packages>
 ${catalogueBlock()}
 </packages>
+
+<bundles>
+Bundles combine packages at a saving on the project parts. One checkout: the deposit on the projects today, the monthly plans start later, the project balance is invoiced later.
+${bundlesBlock()}
+</bundles>
 
 <how_buying_works>
 - Prices are shown without VAT; ${VAT_PERCENT}% UK VAT is added at checkout, and a VAT invoice or receipt is emailed.

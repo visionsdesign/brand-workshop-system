@@ -1,7 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { CATEGORIES, DEPOSIT_PERCENT, findPackage, gbp, MIN_TERM_MONTHS, packagesIn } from '@/lib/products/catalogue';
+import { CATEGORIES, categoryOf, DEPOSIT_PERCENT, findPackage, gbp, MIN_TERM_MONTHS, packagesIn } from '@/lib/products/catalogue';
 import { billingNote } from '@/lib/products/checkout';
+import {
+  BUNDLES,
+  bundleDepositPence,
+  bundleMonthly,
+  bundleMonthlyPence,
+  bundlePackages,
+  bundleSavingPence,
+  bundleTitle,
+} from '@/lib/products/bundles';
 import { productsBase } from '@/lib/products/request';
 import { generalFaqs, privacyUrl, termsUrl } from './faqs';
 import { ViviBubble } from '@/components/portal/ViviBubble';
@@ -43,6 +52,7 @@ export default async function Packages({ searchParams }: { searchParams: Promise
       </section>
 
       <nav className="pk-nav" aria-label="Categories">
+        <a href="#bundles">Bundles</a>
         {CATEGORIES.map((c) => (
           <a key={c.id} href={`#${c.id}`}>{c.name}</a>
         ))}
@@ -53,6 +63,43 @@ export default async function Packages({ searchParams }: { searchParams: Promise
           Payment cancelled for {cancelledPkg.name}. Nothing has been charged, so you can try again whenever you&apos;re ready.
         </p>
       )}
+
+      <section className="pk-cat pk-bundles" id="bundles" aria-labelledby="bundles-h">
+        <div className="pk-cat-head">
+          <h2 id="bundles-h">Bundles</h2>
+          <p>Brand, website and the monthly support to go with them, in one go and for less than buying separately.</p>
+          <span className="pt-pill">Projects + monthly · {DEPOSIT_PERCENT}% deposit today</span>
+        </div>
+        <div className="pk-cards">
+          {BUNDLES.map((b) => (
+            <article className="pt-tier pk-card pk-bundle-card" id={b.id} key={b.id}>
+              <div className="pk-card-top">
+                <h3>
+                  <Link href={`${base}/${b.id}`}>{b.name}</Link>
+                </h3>
+                {b.tag && <span className="pk-tag">{b.tag}</span>}
+              </div>
+              <p className="pt-tier-lead">{b.summary}</p>
+              <p className="pk-price">{gbp(b.projectPricePence)}</p>
+              <p className="pk-billing">
+                + VAT{bundleMonthly(b).length > 0 && <>, then {gbp(bundleMonthlyPence(b))}/mo from launch</>}.{' '}
+                {gbp(bundleDepositPence(b))} deposit today
+              </p>
+              <p className="pk-save">Save {gbp(bundleSavingPence(b))} on the projects</p>
+              <ul>
+                {bundlePackages(b).map((p) => (
+                  <li key={p.id}>
+                    <span className="pk-bundle-cat">{categoryOf(p).name}</span> {p.name}
+                  </li>
+                ))}
+              </ul>
+              <Link className="pt-btn pk-details-btn" href={`${base}/${b.id}`} aria-label={`See details: ${bundleTitle(b)}`}>
+                See details
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
 
       {CATEGORIES.map((c) => (
         <section className="pk-cat" id={c.id} key={c.id} aria-labelledby={`${c.id}-h`}>

@@ -34,6 +34,9 @@ An unlisted page selling 15 fixed packages (Growth, Hosting, Web, Video, Brandin
 | Path | What |
 |---|---|
 | `src/lib/products/catalogue.ts` | Every package: name, price (pence, ex VAT), inclusions. Change prices here. |
+| `src/lib/products/bundles.ts` | The three bundles: which packages, the bundle price for the projects, and how many days until the monthly plans start. |
+| `src/lib/products/details.ts` | Package page copy: who it's for, how it works, questions, and "Goes well with" suggestions. |
+| `src/lib/products/proof.ts` | Testimonials and case studies (from visionsdesign.co.uk), tagged by package. |
 | `src/lib/products/checkout.ts` | Stripe Checkout: Growth and Hosting are monthly subscriptions; Web, Video and Branding take a 25% deposit with a VAT invoice |
 | `src/lib/products/purchases.ts` | Records each purchase (`product_purchases` table) and posts it to Slack once |
 | `src/app/packages/` | The page, the Buy buttons and the success page |

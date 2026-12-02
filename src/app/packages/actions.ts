@@ -2,21 +2,26 @@
 
 import { redirect } from 'next/navigation';
 import { findPackage } from '@/lib/products/catalogue';
-import { createProductCheckout, productsCanBuy } from '@/lib/products/checkout';
+import { findBundle } from '@/lib/products/bundles';
+import { createBundleCheckout, createProductCheckout, productsCanBuy } from '@/lib/products/checkout';
 import { productsBase, requestOrigin } from '@/lib/products/request';
 
 export interface BuyState {
   error?: string;
 }
 
-/** A Buy button: open Stripe Checkout for that package. Stripe collects the client's details. */
+/** A Buy button: open Stripe Checkout for that package or bundle. Stripe collects the client's details. */
 export async function buyPackage(_prev: BuyState | undefined, form: FormData): Promise<BuyState> {
-  const pkg = findPackage(String(form.get('package') ?? ''));
-  if (!pkg) return { error: 'That package is no longer available.' };
+  const id = String(form.get('package') ?? '');
+  const pkg = findPackage(id);
+  const bundle = pkg ? null : findBundle(id);
+  if (!pkg && !bundle) return { error: 'That package is no longer available.' };
   if (!productsCanBuy()) return { error: 'Online purchase is not open yet. Please get in touch.' };
   let url: string;
   try {
-    url = await createProductCheckout(pkg, await requestOrigin(), await productsBase());
+    const origin = await requestOrigin();
+    const base = await productsBase();
+    url = pkg ? await createProductCheckout(pkg, origin, base) : await createBundleCheckout(bundle!, origin, base);
   } catch (err) {
     console.error('product checkout failed', err);
     return { error: 'We could not open the payment page. Please try again in a moment.' };

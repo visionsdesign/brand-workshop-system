@@ -17,6 +17,8 @@ import { caseStudiesFor, testimonialsFor } from '@/lib/products/proof';
 import { productsBase } from '@/lib/products/request';
 import { ViviBubble } from '@/components/portal/ViviBubble';
 import { BuyButton } from '../BuyButton';
+import { BundlePage } from './BundlePage';
+import { bundleTitle, findBundle } from '@/lib/products/bundles';
 import { generalFaqs, privacyUrl, termsUrl } from '../faqs';
 import '../packages.css';
 
@@ -25,10 +27,12 @@ export const dynamic = 'force-dynamic';
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ cancelled?: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const p = findPackage((await params).id);
+  const { id } = await params;
+  const p = findPackage(id);
+  const b = p ? null : findBundle(id);
   return {
-    title: p ? `${p.name} · ${categoryOf(p).name} · Visions Design` : 'Packages · Visions Design',
-    description: p?.summary,
+    title: p ? `${p.name} · ${categoryOf(p).name} · Visions Design` : b ? `${bundleTitle(b)} · Visions Design` : 'Packages · Visions Design',
+    description: p?.summary ?? b?.summary,
     robots: { index: false, follow: false },
   };
 }
@@ -46,9 +50,14 @@ function Price({ p }: { p: Package }) {
 }
 
 export default async function PackagePage({ params, searchParams }: Props) {
-  const p = findPackage((await params).id);
-  if (!p) notFound();
+  const { id } = await params;
   const { cancelled } = await searchParams;
+  const p = findPackage(id);
+  if (!p) {
+    const bundle = findBundle(id);
+    if (!bundle) notFound();
+    return <BundlePage bundle={bundle} base={await productsBase()} cancelled={Boolean(cancelled)} />;
+  }
   const c = categoryOf(p);
   const monthly = c.billing === 'monthly';
   const base = await productsBase();
