@@ -62,6 +62,17 @@ export const DETAILS: Record<string, PackageDetail> = {
       'Busy or business-critical sites, such as shops and booking systems, that need their own server and a fast response.',
   },
 
+  // Retainers
+  'retainer-5': {
+    forWho: 'Businesses with a steady trickle of small jobs: social graphics, website tweaks, an email or a flyer here and there.',
+  },
+  'retainer-10': {
+    forWho: 'Busy marketing teams that need regular design and website support, and want it planned ahead each month.',
+  },
+  'retainer-20': {
+    forWho: 'Growing businesses that need an extra design and development team without hiring one.',
+  },
+
   // Web
   'web-launch': {
     forWho:
@@ -138,6 +149,12 @@ export const PROCESS: Record<string, Step[]> = {
     { title: 'Set up', text: 'We get in touch to plan the setup and agree when your site goes live with us.' },
     { title: 'Looked after', text: 'We keep your site online, backed up and monitored, and you contact us whenever you need help.' },
   ],
+  retainers: [
+    { title: 'Sign up', text: 'Set up your monthly plan by Direct Debit or card. It takes a couple of minutes.' },
+    { title: 'Onboarding', text: 'Share your brand assets, logins and the first things on your list through our onboarding form.' },
+    { title: 'Plan', text: 'We agree priorities with you and schedule the work, on a planning call where your plan includes one.' },
+    { title: 'Monthly work', text: 'Send requests as they come up. We do the work and send you a summary of the hours used each month.' },
+  ],
   web: [
     { title: 'Book', text: 'Pay the deposit to book your project and secure your place in our schedule.' },
     { title: 'Onboarding and kickoff', text: 'Share your content, brand assets and goals, then we meet to agree the plan.' },
@@ -174,6 +191,20 @@ export const CATEGORY_FAQS: Record<string, Faq[]> = {
     {
       q: 'Do I need a new website first?',
       a: 'Not usually. We work with the site you have. If something is holding it back, we will tell you and explain the options.',
+    },
+  ],
+  retainers: [
+    {
+      q: 'What can we use the hours for?',
+      a: 'Design and development across your brand and website: ad creative, social and email design, print, presentations, eBooks and reports, illustration, website updates, new pages and small features.',
+    },
+    {
+      q: 'What if we need more hours one month?',
+      a: 'Just ask. Extra hours are charged at our hourly rate, agreed with you before we start. If you regularly need more, you can move up a plan.',
+    },
+    {
+      q: 'Is there a minimum term?',
+      a: 'Yes, 12 months, then the plan carries on month to month until you ask us to stop. The details are in our terms.',
     },
   ],
   web: [

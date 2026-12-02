@@ -31,13 +31,13 @@ export const PACKAGES_VIVI_FAQ: { q: string; a: string[] }[] = [
     q: 'Which package is right for me?',
     a: [
       'Tell me a little about your business and what you want to achieve, and I’ll point you to the right one.',
-      'As a rough guide: Growth is for getting found and winning more enquiries, Hosting keeps your website online and looked after, Web is a new website, Video is filmed content, Branding is your logo and identity, up to the full Brand DNA, and Culture is a private online home for your values, culture and onboarding, for your own team.',
+      'As a rough guide: Growth is for getting found and winning more enquiries, Hosting keeps your website online and looked after, Retainers give you a set number of design and development hours every month, Web is a new website, Video is filmed content, Branding is your logo and identity, up to the full Brand DNA, and Culture is a private online home for your values, culture and onboarding, for your own team.',
     ],
   },
   {
     q: 'How does payment work?',
     a: [
-      `Growth and Hosting are monthly, paid by Direct Debit or card, with a ${MIN_TERM_MONTHS}-month minimum term.`,
+      `Growth, Hosting and Retainers are monthly, paid by Direct Debit or card, with a ${MIN_TERM_MONTHS}-month minimum term.`,
       `Web, Video, Branding and Culture projects are booked with a ${DEPOSIT_PERCENT}% deposit at checkout, and we invoice the balance later. Prices are shown without VAT, and ${VAT_PERCENT}% VAT is added at checkout. Payments go through Stripe, so we never see your card or bank details.`,
     ],
   },
@@ -111,7 +111,7 @@ How to reply:
 - Short and warm: two to four sentences, plain British English, no jargon, no em dashes, no markdown headings. A short list is fine when comparing packages.
 - To recommend a package, ask one or two quick questions about their business and goals first if you don't know them, then name one package and say why in a sentence. Mention a cheaper or bigger option only if it genuinely fits.
 - Only state facts from the details below. Never invent prices, inclusions, timescales, guarantees, team names, case studies or services. If you don't know, say so and suggest they ask the team through the full ViVi conversation at ${VIVI_URL}.
-- Not covered here yet, so say the team will confirm: the notice period after the minimum term, leaving early, whether deposits are refundable, exactly when a project balance is due, instalments, the hourly rate, turnaround times beyond the rough project lengths listed, and what hosting a Culture space costs after launch.
+- Not covered here yet, so say the team will confirm: the notice period after the minimum term, leaving early, whether deposits are refundable, exactly when a project balance is due, instalments, the hourly rate, turnaround times beyond the rough project lengths listed, what hosting a Culture space costs after launch, and whether unused retainer hours roll over.
 - For work bigger or different from these packages (larger websites, bespoke campaigns, anything not listed), say the team can put together a tailored proposal: they can book a meeting or leave their details in the "None of these quite right?" section near the bottom of this page.
 - Stay on Visions and these services. For anything unrelated, politely steer back.
 - Never ask for payment details or passwords. To buy, they press the button on the package card on this page.
@@ -128,7 +128,7 @@ ${bundlesBlock()}
 
 <how_buying_works>
 - Prices are shown without VAT; ${VAT_PERCENT}% UK VAT is added at checkout, and a VAT invoice or receipt is emailed.
-- Growth and Hosting: monthly subscription, paid by Direct Debit (card also accepted), ${MIN_TERM_MONTHS}-month minimum term, then month to month.
+- Growth, Hosting and Retainers: monthly subscription, paid by Direct Debit (card also accepted), ${MIN_TERM_MONTHS}-month minimum term, then month to month.
 - Web, Video, Branding and Culture: a ${DEPOSIT_PERCENT}% deposit at checkout books the project; Visions invoices the balance later.
 - Checkout is on Stripe's secure payment page. Stripe collects name, email, billing address and company name.
 - Discount codes: on the payment page, choose "Add promotion code" ("Add code" on a phone). On projects, a percentage code also comes off the balance.

@@ -33,6 +33,7 @@ export const VAT_PERCENT = 20;
 export const CATEGORIES: Category[] = [
   { id: 'growth', name: 'Growth', billing: 'monthly', lead: 'Get found, get chosen. Monthly SEO, content and ads to bring in more of the right enquiries.' },
   { id: 'hosting', name: 'Hosting', billing: 'monthly', lead: 'Fast, secure UK hosting for your website, with as much or as little looking after as you need.' },
+  { id: 'retainers', name: 'Retainers', billing: 'monthly', lead: 'Your design and development team on standby: a set number of hours every month for whatever your brand and website need next.' },
   { id: 'web', name: 'Web', billing: 'project', lead: 'A new website, designed and built by our team, from a sharp five-page site to a full bespoke build.' },
   { id: 'video', name: 'Video', billing: 'project', lead: 'Video that people watch to the end, from a half-day social shoot to a scripted brand film.' },
   { id: 'branding', name: 'Branding', billing: 'project', lead: 'A brand that looks and sounds like you, from a logo and palette to the full Brand DNA.' },
@@ -72,6 +73,23 @@ export const PACKAGES: Package[] = [
     id: 'dedicated-server', category: 'hosting', name: 'Dedicated Server', pricePence: 24900,
     summary: 'Your own server, a staging site and priority support.',
     inclusions: ['Your own dedicated server', '2 hours of changes a month', 'Staging site', 'Performance tuning', 'Same-day priority response'],
+  },
+
+  // Retainers: design and development hours each month (prices proposed, to be approved by Dan)
+  {
+    id: 'retainer-5', category: 'retainers', name: 'Retainer 5', pricePence: 42500,
+    summary: '5 hours of design or development every month, for regular small jobs.',
+    inclusions: ['5 hours of design or development a month', 'One team for design and development', 'Requests by email, scheduled in each month', 'Next-working-day response', 'Monthly summary of hours used'],
+  },
+  {
+    id: 'retainer-10', category: 'retainers', name: 'Retainer 10', pricePence: 79500, tag: 'Most popular',
+    summary: '10 hours a month with a monthly planning call, so we can plan ahead with you.',
+    inclusions: ['10 hours of design or development a month', 'Monthly planning call', 'Priority scheduling', 'Next-working-day response', 'Monthly summary of hours used'],
+  },
+  {
+    id: 'retainer-20', category: 'retainers', name: 'Retainer 20', pricePence: 149500,
+    summary: '20 hours a month: a creative and development team working alongside yours.',
+    inclusions: ['20 hours of design or development a month', 'Fortnightly planning call', 'Priority scheduling', 'Same-day response', 'Monthly summary of hours used'],
   },
 
   // Web

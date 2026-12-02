@@ -13,7 +13,7 @@ export function generalFaqs(): { q: string; a: React.ReactNode }[] {
       q: 'How does payment work?',
       a: (
         <>
-          Growth and Hosting are monthly, collected by Direct Debit (or card if you prefer). Web, Video, Branding and Culture
+          Growth, Hosting and Retainers are monthly, collected by Direct Debit (or card if you prefer). Web, Video, Branding and Culture
           projects are booked with a {DEPOSIT_PERCENT}% deposit today, and we invoice the balance later. Every payment
           goes through Stripe, so we never see your card or bank details.
         </>

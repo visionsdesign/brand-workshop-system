@@ -227,7 +227,7 @@ export default async function PackagePage({ params, searchParams }: Props) {
       </section>
 
       <section className="pk-sec pk-others" aria-labelledby="others-h">
-        <h2 id="others-h">Compare {c.name.toLowerCase()} packages</h2>
+        <h2 id="others-h">Compare {c.name.toLowerCase()}{c.name.endsWith('s') ? '' : ' packages'}</h2>
         <div className="pk-mini">
           {siblings.map((s) =>
             s.id === p.id ? (
