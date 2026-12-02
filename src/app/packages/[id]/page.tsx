@@ -16,6 +16,7 @@ import { CATEGORY_FAQS, DETAILS, PROCESS, SUGGESTIONS } from '@/lib/products/det
 import { caseStudiesFor, testimonialsFor } from '@/lib/products/proof';
 import { productsBase } from '@/lib/products/request';
 import { ViviBubble } from '@/components/portal/ViviBubble';
+import { ScrollReveal } from '../ScrollReveal';
 import { BuyButton } from '../BuyButton';
 import { BundlePage } from './BundlePage';
 import { bundleTitle, findBundle } from '@/lib/products/bundles';
@@ -266,6 +267,7 @@ export default async function PackagePage({ params, searchParams }: Props) {
         <BuyButton packageId={p.id} enabled={canBuy} label={monthly ? 'Start plan' : 'Pay deposit'} />
       </div>
 
+      <ScrollReveal />
       <ViviBubble topic="packages" packageId={p.id} />
     </main>
   );

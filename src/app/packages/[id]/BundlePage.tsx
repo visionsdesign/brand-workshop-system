@@ -18,6 +18,7 @@ import { productsCanBuy } from '@/lib/products/checkout';
 import type { Faq, Step } from '@/lib/products/details';
 import { caseStudiesFor, testimonialsFor } from '@/lib/products/proof';
 import { ViviBubble } from '@/components/portal/ViviBubble';
+import { ScrollReveal } from '../ScrollReveal';
 import { BuyButton } from '../BuyButton';
 import { generalFaqs, privacyUrl, termsUrl } from '../faqs';
 
@@ -237,6 +238,7 @@ export function BundlePage({ bundle: b, base, cancelled }: { bundle: Bundle; bas
         <BuyButton packageId={b.id} enabled={canBuy} label="Pay deposit" />
       </div>
 
+      <ScrollReveal />
       <ViviBubble topic="packages" packageId={b.id} />
     </main>
   );

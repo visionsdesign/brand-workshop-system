@@ -14,6 +14,7 @@ import {
 import { productsBase } from '@/lib/products/request';
 import { generalFaqs, privacyUrl, termsUrl } from './faqs';
 import { ViviBubble } from '@/components/portal/ViviBubble';
+import { ScrollReveal } from './ScrollReveal';
 import './packages.css';
 
 export const dynamic = 'force-dynamic';
@@ -170,6 +171,7 @@ export default async function Packages({ searchParams }: { searchParams: Promise
         {termsUrl() && <a href={termsUrl()}>Terms &amp; conditions</a>}
         {privacyUrl() && <a href={privacyUrl()}>Privacy policy</a>}
       </footer>
+      <ScrollReveal />
       <ViviBubble topic="packages" />
     </main>
   );
