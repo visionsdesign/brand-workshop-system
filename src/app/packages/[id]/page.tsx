@@ -12,7 +12,7 @@ import {
   type Package,
 } from '@/lib/products/catalogue';
 import { billingNote, productsCanBuy } from '@/lib/products/checkout';
-import { CATEGORY_FAQS, DETAILS, PROCESS } from '@/lib/products/details';
+import { CATEGORY_FAQS, DETAILS, PROCESS, SUGGESTIONS } from '@/lib/products/details';
 import { caseStudiesFor, testimonialsFor } from '@/lib/products/proof';
 import { productsBase } from '@/lib/products/request';
 import { ViviBubble } from '@/components/portal/ViviBubble';
@@ -60,6 +60,9 @@ export default async function PackagePage({ params, searchParams }: Props) {
   const cases = caseStudiesFor(p.id, c.id);
   const faqs = [...(detail?.faqs ?? []), ...(CATEGORY_FAQS[c.id] ?? [])];
   const siblings = packagesIn(c.id);
+  const pairs = (SUGGESTIONS[p.id] ?? [])
+    .map((sg) => ({ ...sg, pkg: findPackage(sg.id) }))
+    .filter((sg): sg is typeof sg & { pkg: Package } => sg.pkg !== null);
 
   return (
     <main className="pt pk pk-pkg">
@@ -137,16 +140,38 @@ export default async function PackagePage({ params, searchParams }: Props) {
         </section>
       )}
 
+      {pairs.length > 0 && (
+        <section className="pk-sec" aria-labelledby="pair-h">
+          <h2 id="pair-h">Goes well with</h2>
+          <div className="pk-pairs">
+            {pairs.map(({ pkg, why }) => (
+              <Link key={pkg.id} href={`${base}/${pkg.id}`} className="pk-pair">
+                <span className="pk-pair-cat">{categoryOf(pkg).name}</span>
+                <span className="pk-pair-name">{pkg.name}</span>
+                <span className="pk-pair-why">{why}</span>
+                <span className="pk-pair-price">
+                  {gbp(pkg.pricePence)}
+                  {categoryOf(pkg).billing === 'monthly' ? '/mo' : ''} + VAT
+                  <span aria-hidden> · </span>
+                  <u>See details</u>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
       {quotes.length > 0 && (
         <section className="pk-sec" aria-labelledby="said-h">
           <h2 id="said-h">What clients say</h2>
           <div className="pk-quotes">
             {quotes.map((t) => (
-              <figure key={t.name + t.quote.slice(0, 20)} className="pk-quote">
+              <figure key={t.quote} className="pk-quote">
                 <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
                 <figcaption>
                   <strong>{t.name}</strong>
                   <span>{t.role}</span>
+                  {t.source && <span className="pk-quote-src">{t.source}</span>}
                 </figcaption>
               </figure>
             ))}
@@ -166,7 +191,7 @@ export default async function PackagePage({ params, searchParams }: Props) {
                   <h3>{cs.title}</h3>
                   <p>{cs.summary}</p>
                   {cs.result && <p className="pk-case-result">{cs.result}</p>}
-                  {cs.url && <a href={cs.url}>Read the case study</a>}
+                  {cs.url && <a href={cs.url} target="_blank" rel="noopener">Read the case study</a>}
                 </div>
               </article>
             ))}

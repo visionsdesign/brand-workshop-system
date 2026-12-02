@@ -151,7 +151,7 @@ export const CATEGORY_FAQS: Record<string, Faq[]> = {
     },
     {
       q: 'Can I add hosting?',
-      a: 'Yes. Most clients pair a new site with the Care Plan, so it stays updated and secure after launch.',
+      a: 'Yes. We recommend pairing a new site with the Care Plan, so it stays updated and secure after launch.',
     },
   ],
   video: [
@@ -165,5 +165,52 @@ export const CATEGORY_FAQS: Record<string, Faq[]> = {
       q: 'Will I own the final logo and files?',
       a: 'Yes. Once the project is paid in full, the final deliverables are yours. The details are in our terms.',
     },
+  ],
+};
+
+export interface Suggestion {
+  /** Package id to suggest */
+  id: string;
+  /** Why it pairs well with the package being viewed: one sentence */
+  why: string;
+}
+
+/**
+ * "Goes well with" on project pages. Suggestions only for now: each links to
+ * the other package's page. They aren't added to the same checkout.
+ */
+export const SUGGESTIONS: Record<string, Suggestion[]> = {
+  'web-launch': [
+    { id: 'care-plan', why: 'Keeps your new site updated and secure after launch, with an hour of changes every month.' },
+    { id: 'grow-local', why: 'Helps people nearby find your new site when they search for what you do.' },
+  ],
+  'web-business': [
+    { id: 'care-plan', why: 'Keeps your new site updated and secure after launch, with an hour of changes every month.' },
+    { id: 'grow', why: 'Puts your new blog to work with fresh articles and site-wide SEO every month.' },
+  ],
+  'web-pro': [
+    { id: 'dedicated-server', why: 'Your own server and a staging site, for a busy site with a shop or integrations.' },
+    { id: 'care-plan', why: 'Or keep it updated and secure on shared hosting, with an hour of changes every month.' },
+  ],
+  'video-social': [
+    { id: 'grow-local', why: 'Pairs your new videos with a stronger presence in local search.' },
+  ],
+  'video-brand-film': [
+    { id: 'web-business', why: 'A custom-designed site that gives your film a home worth landing on.' },
+  ],
+  'video-pro': [
+    { id: 'grow-plus', why: 'SEO, content and paid search to put your production in front of the right people.' },
+  ],
+  'brand-starter': [
+    { id: 'web-launch', why: 'Put your new look online with a sharp, mobile-ready site.' },
+    { id: 'video-social', why: 'Short videos that bring your new brand to life on social.' },
+  ],
+  'brand-identity': [
+    { id: 'web-business', why: 'A custom-designed site built on your new identity.' },
+    { id: 'video-brand-film', why: 'A hero film that tells your story in your new look.' },
+  ],
+  'brand-dna': [
+    { id: 'web-pro', why: 'A bespoke site built around your new positioning and voice.' },
+    { id: 'video-pro', why: 'A scripted production that brings your Brand DNA to life.' },
   ],
 };

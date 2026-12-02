@@ -264,3 +264,27 @@ a.pk-mini-card:hover { border-color: rgba(255, 255, 255, 0.5); background: rgba(
 @media (max-width: 560px) {
   .pk-process { grid-template-columns: 1fr; }
 }
+
+/* "Goes well with" suggestions on project pages */
+.pk-pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.pk-pair {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.03);
+  color: #fff;
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.pk-pair:hover { border-color: rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.06); }
+.pk-pair-cat { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+.pk-pair-name { font-size: 26px; font-weight: 300; letter-spacing: -0.02em; }
+.pk-pair-why { color: rgba(255, 255, 255, 0.75); font-weight: 300; line-height: 1.5; }
+.pk-pair-price { margin-top: 4px; font-size: 14px; color: rgba(255, 255, 255, 0.85); }
+.pk-pair-price u { text-underline-offset: 3px; }
+
+.pk-quote-src { margin-top: 4px; font-size: 12px; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.45) !important; }
+.pk-case a { color: #fff; }
