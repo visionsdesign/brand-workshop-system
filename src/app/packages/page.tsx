@@ -42,7 +42,6 @@ export default async function Packages({ searchParams }: { searchParams: Promise
           <span>Packages</span>
         </header>
         <div className="pt-hero-copy">
-          <p className="pt-eyebrow">Fixed-price packages</p>
           <h1>Pick a package. <br className="pt-br-wide" />We&apos;ll take it from&nbsp;there.</h1>
           <p className="pt-lede">
             Clear prices for the work we do every day. Monthly services are paid by Direct Debit. Projects start with a{' '}
