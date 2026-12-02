@@ -17,6 +17,7 @@ import { caseStudiesFor, testimonialsFor } from '@/lib/products/proof';
 import { productsBase } from '@/lib/products/request';
 import { ViviBubble } from '@/components/portal/ViviBubble';
 import { ScrollReveal } from '../ScrollReveal';
+import { CustomEnquiry } from '../CustomEnquiry';
 import { BuyButton } from '../BuyButton';
 import { BundlePage } from './BundlePage';
 import { bundleTitle, findBundle } from '@/lib/products/bundles';
@@ -248,6 +249,8 @@ export default async function PackagePage({ params, searchParams }: Props) {
           <Link href={`${base}/#${c.id}`}>See all packages</Link>
         </p>
       </section>
+
+      <CustomEnquiry from={p.id} />
 
       <footer className="pt-foot pk-foot">
         <span>© Visions Design</span>

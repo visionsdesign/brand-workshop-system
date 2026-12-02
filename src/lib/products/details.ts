@@ -96,6 +96,32 @@ export const DETAILS: Record<string, PackageDetail> = {
     forWho:
       'Businesses repositioning or scaling, that need their strategy, voice and identity agreed and written down in one place.',
   },
+
+  // Culture
+  'culture-essentials': {
+    forWho:
+      'Smaller and growing teams that want their mission and values written down and somewhere simple to point new starters to.',
+    faqs: [
+      {
+        q: 'What do we need to give you?',
+        a: 'Whatever you have: notes, an old values list, a founder’s story, even a few voice notes. We shape it into clear, on-brand copy and you approve it.',
+      },
+    ],
+  },
+  'culture-deck': {
+    forWho:
+      'Remote and hybrid teams that want everyone, wherever they work, to understand how the business thinks, works and looks after its people.',
+  },
+  'culture-hub': {
+    forWho:
+      'Growing businesses that want one trusted place for culture, onboarding and the staff handbook, with each person signing in with their own login.',
+    faqs: [
+      {
+        q: 'We already have a handbook. Can you use it?',
+        a: 'Yes. We can work from your existing handbook, rewrite it in your brand voice and turn it into easy-to-read pages online. Policy wording should still be checked by your HR adviser or solicitor.',
+      },
+    ],
+  },
 };
 
 /** How the work runs, from paying to delivery. One set per category. */
@@ -123,6 +149,12 @@ export const PROCESS: Record<string, Step[]> = {
     { title: 'Plan', text: 'We agree the ideas, locations and people, and script the film where your package includes it.' },
     { title: 'Shoot', text: 'Our crew films on the day or days in your package.' },
     { title: 'Edit and deliver', text: 'We edit, refine with your feedback and deliver files ready to post. The balance is invoiced as set out in our terms.' },
+  ],
+  culture: [
+    { title: 'Book', text: 'Pay the deposit to book your project and secure your place in our schedule.' },
+    { title: 'Workshop', text: 'We get to know your culture and shape your mission, values and story with you, in a workshop on Culture Deck and Culture Hub.' },
+    { title: 'Create', text: 'We write and design your private culture space, then refine it with you.' },
+    { title: 'Launch and share', text: 'We set up access for your team and show you how to keep it up to date. The balance is invoiced as set out in our terms.' },
   ],
   branding: [
     { title: 'Book', text: 'Pay the deposit to book your project and secure your place in our schedule.' },
@@ -158,6 +190,20 @@ export const CATEGORY_FAQS: Record<string, Faq[]> = {
     {
       q: 'Where do you film?',
       a: 'Usually at your premises or another location we agree with you during planning.',
+    },
+  ],
+  culture: [
+    {
+      q: 'Who can see it?',
+      a: 'Only your team. Culture Essentials and Culture Deck are protected with a password you share with staff. Culture Hub gives each team member their own login.',
+    },
+    {
+      q: 'Can we update it ourselves?',
+      a: 'Yes. You can edit the text and add new videos as your team grows and things change, and we show you how at handover.',
+    },
+    {
+      q: 'Is it only for remote teams?',
+      a: 'No. It works for any team, but it is especially useful when people rarely share an office, because everyone gets the same welcome and the same story.',
     },
   ],
   branding: [
@@ -208,6 +254,18 @@ export const SUGGESTIONS: Record<string, Suggestion[]> = {
   'brand-identity': [
     { id: 'web-business', why: 'A custom-designed site built on your new identity.' },
     { id: 'video-brand-film', why: 'A hero film that tells your story in your new look.' },
+  ],
+  'culture-essentials': [
+    { id: 'brand-starter', why: 'Give your culture page a consistent look with a logo, palette and typography.' },
+    { id: 'video-social', why: 'Short videos to welcome new starters and show how things work.' },
+  ],
+  'culture-deck': [
+    { id: 'brand-identity', why: 'A full identity, built on a Brand DNA workshop, for your culture deck to wear.' },
+    { id: 'video-social', why: 'Short videos to welcome new starters and show how things work.' },
+  ],
+  'culture-hub': [
+    { id: 'brand-dna', why: 'Strategy, voice and identity agreed first, so your culture and brand say the same thing.' },
+    { id: 'video-brand-film', why: 'A film that tells your story to new starters on day one.' },
   ],
   'brand-dna': [
     { id: 'web-pro', why: 'A bespoke site built around your new positioning and voice.' },

@@ -19,6 +19,7 @@ import type { Faq, Step } from '@/lib/products/details';
 import { caseStudiesFor, testimonialsFor } from '@/lib/products/proof';
 import { ViviBubble } from '@/components/portal/ViviBubble';
 import { ScrollReveal } from '../ScrollReveal';
+import { CustomEnquiry } from '../CustomEnquiry';
 import { BuyButton } from '../BuyButton';
 import { generalFaqs, privacyUrl, termsUrl } from '../faqs';
 
@@ -223,6 +224,8 @@ export function BundlePage({ bundle: b, base, cancelled }: { bundle: Bundle; bas
           <Link href={`${base}/#bundles`}>See all packages</Link>
         </p>
       </section>
+
+      <CustomEnquiry from={b.id} />
 
       <footer className="pt-foot pk-foot">
         <span>© Visions Design</span>

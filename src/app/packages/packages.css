@@ -47,7 +47,7 @@
 
 .pk-card { transition: border-color 0.3s; }
 .pk-card:target { border-color: #fff; box-shadow: 0 0 0 1px #fff; }
-.pk-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pk-card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
 .pk-card h3 { margin: 0; font-weight: 300; font-size: 30px; letter-spacing: -0.02em; }
 .pk-tag {
   flex: none;
@@ -356,4 +356,46 @@ a.pk-mini-card:hover { border-color: rgba(255, 255, 255, 0.5); background: rgba(
   .pk-hero .pt-hero-copy > * { animation: none; }
   .pk-card:hover, .pk-pair:hover, a.pk-mini-card:hover, .pk-case:hover { translate: none; }
   .pk-case:hover img { scale: none; }
+}
+
+/* "None of these quite right?" custom enquiry */
+.pk-hero-custom { display: inline-block; margin-top: 18px; color: #fff; font-size: 15px; text-underline-offset: 4px; opacity: 0.85; }
+.pk-hero-custom:hover { opacity: 1; }
+.pk-custom {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 48px;
+  max-width: 1168px;
+  margin: 72px auto 0;
+  padding: 48px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  scroll-margin-top: 72px;
+}
+.pk-custom-copy h2 { margin: 0 0 16px; font-weight: 300; font-size: clamp(34px, 4.4vw, 52px); letter-spacing: -0.03em; line-height: 1; }
+.pk-custom-copy p { margin: 0 0 14px; color: rgba(255, 255, 255, 0.75); font-size: 17px; font-weight: 300; line-height: 1.5; }
+.pk-custom-copy .pt-eyebrow { color: rgba(255, 255, 255, 0.6); }
+.pk-custom-call { margin-top: 12px; text-decoration: none; }
+.pk-areas { margin: 0; padding: 0; border: 0; display: grid; gap: 8px; }
+.pk-areas legend { padding: 0; margin-bottom: 8px; font-size: 14px; color: rgba(255, 255, 255, 0.8); }
+.pk-areas legend em { font-style: normal; color: rgba(255, 255, 255, 0.4); }
+.pk-areas > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.pt-form .pk-chip { display: inline-flex; position: relative; cursor: pointer; }
+.pk-chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.pk-chip span {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.pk-chip input:checked + span { background: #fff; color: #000; border-color: #fff; }
+.pk-chip input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
+.pk-custom-form .pt-btn { width: 100%; }
+.pk-pkg .pk-custom { margin-bottom: 24px; }
+@media (max-width: 1200px) { .pk-custom { margin-left: 16px; margin-right: 16px; } }
+@media (max-width: 900px) {
+  .pk-custom { grid-template-columns: 1fr; gap: 28px; padding: 28px 20px; margin-top: 56px; }
 }

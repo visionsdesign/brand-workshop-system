@@ -1,15 +1,16 @@
-// Enquiries from the landing page: people who want to talk to the team before
-// choosing a workshop. Supabase when configured, otherwise .data/enquiries.json.
+// Enquiries from the landing page (people who want to talk to the team before
+// choosing a workshop) and the packages page (people who want something custom). Supabase when configured, otherwise .data/enquiries.json.
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-export type Interest = 'guided' | 'self_serve' | 'not_sure';
+export type Interest = 'guided' | 'self_serve' | 'not_sure' | 'custom_package';
 export const INTEREST_LABEL: Record<Interest, string> = {
   guided: 'Guided workshop',
   self_serve: 'Self-serve workshop',
   not_sure: 'Not sure yet',
+  custom_package: 'Custom package (packages page)',
 };
 
 export interface Enquiry {

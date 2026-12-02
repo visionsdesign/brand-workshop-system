@@ -36,6 +36,7 @@ export const CATEGORIES: Category[] = [
   { id: 'web', name: 'Web', billing: 'project', lead: 'A new website, designed and built by our team, from a sharp five-page site to a full bespoke build.' },
   { id: 'video', name: 'Video', billing: 'project', lead: 'Video that people watch to the end, from a half-day social shoot to a scripted brand film.' },
   { id: 'branding', name: 'Branding', billing: 'project', lead: 'A brand that looks and sounds like you, from a logo and palette to the full Brand DNA.' },
+  { id: 'culture', name: 'Culture', billing: 'project', lead: 'Your brand on the inside: mission, values, culture and onboarding in one private online space your team can reach from anywhere. Made for remote and hybrid teams.' },
 ];
 
 export const PACKAGES: Package[] = [
@@ -122,6 +123,23 @@ export const PACKAGES: Package[] = [
     id: 'brand-dna', category: 'branding', name: 'Brand DNA', pricePence: 499500,
     summary: 'The full Brand DNA: strategy, voice and identity.',
     inclusions: ['Full Brand DNA workshop and playbook', 'Positioning', 'Tone of voice', 'Full identity and guidelines', 'Stationery and templates'],
+  },
+
+  // Culture: an internal brand and culture deck, online and protected (prices proposed, to be approved by Dan)
+  {
+    id: 'culture-essentials', category: 'culture', name: 'Culture Essentials', pricePence: 149500,
+    summary: 'The basics of who you are, in one private online page for your team.',
+    inclusions: ['Mission, vision and values', 'A welcome from the founders', 'Up to 3 onboarding videos hosted', 'Password protected', 'Copy shaped by us from what you give us', 'Update the text yourself', 'Around 3 weeks'],
+  },
+  {
+    id: 'culture-deck', category: 'culture', name: 'Culture Deck', pricePence: 299500, tag: 'Most popular',
+    summary: 'A full online brand and culture deck to welcome, onboard and align your team.',
+    inclusions: ['Everything in Culture Essentials', 'Culture workshop (half day, remote)', 'Ethos, ways of working and remote culture', 'Benefits and perks', 'Meet the team', 'Onboarding section with up to 10 videos', 'Links to your handbook and policies', 'Copywriting throughout', 'Around 5 weeks'],
+  },
+  {
+    id: 'culture-hub', category: 'culture', name: 'Culture Hub', pricePence: 549500,
+    summary: 'Your culture deck and full staff handbook together, with a login for every team member.',
+    inclusions: ['Everything in Culture Deck', 'Culture workshop (full day)', 'Staff handbook written and designed online', 'A login for each team member', 'Step-by-step onboarding for new starters', 'Up to 25 videos hosted', 'Training so your team can keep it up to date', 'Around 8 weeks'],
   },
 ];
 

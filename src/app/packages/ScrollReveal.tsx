@@ -19,6 +19,7 @@ const TARGETS = [
   '.pk-faq details',
   '.pk-pkg-intro',
   '.pk-buybox',
+  '.pk-custom',
 ].join(',');
 
 const STEP_MS = 80;

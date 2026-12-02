@@ -35,7 +35,9 @@ async function toHubspot(e: NewEnquiry) {
   const contactId = upsert.results?.[0]?.id;
   if (!contactId) return;
   const lines = [
-    '<p><strong>Brand workshop enquiry</strong> (brand.visionsdesign.co.uk)</p>',
+    e.interest === 'custom_package'
+      ? '<p><strong>Custom package enquiry</strong> (packages.visionsdesign.co.uk)</p>'
+      : '<p><strong>Brand workshop enquiry</strong> (brand.visionsdesign.co.uk)</p>',
     `<p>Interested in: ${INTEREST_LABEL[e.interest]}<br>Prefers: ${e.contactBy === 'phone' ? 'a call' : 'email'}${e.phone ? `<br>Phone: ${escape(e.phone)}` : ''}</p>`,
     e.message ? `<p>${escape(e.message).replace(/\n/g, '<br>')}</p>` : '',
   ];
@@ -53,7 +55,7 @@ const plain = escape;
 async function toSlack(e: NewEnquiry) {
   const who = `*${plain(e.name)}*${e.company ? ` from ${plain(e.company)}` : ''}`;
   const contact = [plain(e.email), e.phone ? plain(e.phone) : ''].filter(Boolean).join(' · ');
-  const text = `New brand workshop enquiry: ${who}`;
+  const text = `${e.interest === 'custom_package' ? 'New custom package enquiry' : 'New brand workshop enquiry'}: ${who}`;
   const res = await fetch(process.env.SLACK_WEBHOOK_URL!, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

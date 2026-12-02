@@ -15,6 +15,7 @@ import { productsBase } from '@/lib/products/request';
 import { generalFaqs, privacyUrl, termsUrl } from './faqs';
 import { ViviBubble } from '@/components/portal/ViviBubble';
 import { ScrollReveal } from './ScrollReveal';
+import { CustomEnquiry } from './CustomEnquiry';
 import './packages.css';
 
 export const dynamic = 'force-dynamic';
@@ -48,6 +49,7 @@ export default async function Packages({ searchParams }: { searchParams: Promise
             Clear prices for the work we do every day. Monthly services are paid by Direct Debit. Projects start with a{' '}
             {DEPOSIT_PERCENT}% deposit. All prices are shown without VAT.
           </p>
+          <a className="pk-hero-custom" href="#custom">Need something custom? Talk to the team</a>
         </div>
       </section>
 
@@ -56,6 +58,7 @@ export default async function Packages({ searchParams }: { searchParams: Promise
         {CATEGORIES.map((c) => (
           <a key={c.id} href={`#${c.id}`}>{c.name}</a>
         ))}
+        <a href="#custom">Custom</a>
       </nav>
 
       {cancelledPkg && (
@@ -155,6 +158,8 @@ export default async function Packages({ searchParams }: { searchParams: Promise
           )}
         </section>
       ))}
+
+      <CustomEnquiry />
 
       <section className="pk-faq" aria-labelledby="faq-h">
         <h2 id="faq-h">Questions</h2>

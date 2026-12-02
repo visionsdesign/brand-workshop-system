@@ -1,6 +1,6 @@
 // Stripe Checkout for the products page.
 //   Growth, Hosting   → a monthly subscription (12-month minimum in the T&Cs)
-//   Web, Video, Brand → a one-off payment of the 25% deposit; the balance is invoiced later
+//   Web, Video, Brand, Culture → a one-off payment of the 25% deposit; the balance is invoiced later
 // Payment methods come from the Stripe dashboard, so Bacs Direct Debit appears
 // at checkout as soon as it is switched on there (Settings → Payment methods).
 import type Stripe from 'stripe';

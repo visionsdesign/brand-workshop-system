@@ -2,7 +2,7 @@ import { DEPOSIT_PERCENT, MIN_TERM_MONTHS, VAT_PERCENT } from '@/lib/products/ca
 
 // Questions that apply to every package, shown on the overview and on each package page.
 
-export const callUrl = () => process.env.PRODUCTS_CALL_URL || '';
+export const callUrl = () => process.env.PRODUCTS_CALL_URL || 'https://www.visionsdesign.co.uk/book-a-meeting';
 export const termsUrl = () => process.env.PRODUCTS_TERMS_URL || '';
 export const privacyUrl = () => process.env.PRODUCTS_PRIVACY_URL || '';
 
@@ -13,7 +13,7 @@ export function generalFaqs(): { q: string; a: React.ReactNode }[] {
       q: 'How does payment work?',
       a: (
         <>
-          Growth and Hosting are monthly, collected by Direct Debit (or card if you prefer). Web, Video and Branding
+          Growth and Hosting are monthly, collected by Direct Debit (or card if you prefer). Web, Video, Branding and Culture
           projects are booked with a {DEPOSIT_PERCENT}% deposit today, and we invoice the balance later. Every payment
           goes through Stripe, so we never see your card or bank details.
         </>
