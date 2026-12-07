@@ -39,18 +39,17 @@ const LOCAL_CLIENTS = [
 ];
 
 /**
- * Decorative photos of the area, from Wikimedia Commons (CC BY-SA 2.0). The licence
- * needs each photographer credited somewhere on the page: that's the small line in the footer.
+ * Decorative photo of Lymm Dam, from Wikimedia Commons (CC BY-SA 2.0). The licence
+ * needs the photographer credited somewhere on the page: that's the small line in the footer.
  */
-const PLACES = [
-  { image: '/img/local/lymm-bridge.jpg', caption: 'Lymm Dam', credit: 'Richard Cooke', source: 'https://commons.wikimedia.org/wiki/File:Lymm_Dam_and_Lymm_Bridge_-_geograph.org.uk_-_3289315.jpg' },
-  { image: '/img/local/lymm-canal.jpg', caption: 'Bridgewater Canal, Lymm', credit: 'Ian S', source: 'https://commons.wikimedia.org/wiki/File:Canal_Boat_Lymm,_Bridgewater_Canal_-_geograph.org.uk_-_7113855.jpg' },
-  { image: '/img/local/warrington-gates.jpg', caption: 'The Golden Gates, Warrington', credit: 'Colin Park', source: 'https://commons.wikimedia.org/wiki/File:Warrington_-_Golden_Gates_-_geograph.org.uk_-_7734511.jpg' },
-  { image: '/img/local/warrington-bridge-st.jpg', caption: 'Bridge Street, Warrington', credit: 'Ian S', source: 'https://commons.wikimedia.org/wiki/File:Bridge_Street,_Warrington_(geograph_7115374).jpg' },
-];
+const PHOTO = {
+  image: '/img/local/lymm-dam.jpg',
+  credit: 'Matt Harrop',
+  source: 'https://commons.wikimedia.org/wiki/File:Fishing_Jetties,_Lymm_Dam_-_geograph.org.uk_-_5716206.jpg',
+};
 const CC_BY_SA = 'https://creativecommons.org/licenses/by-sa/2.0/';
 
-const WHY = [
+const WHY: { title: string; text: string; link?: { href: string; label: string } }[] = [
   {
     title: 'Clear, fixed prices',
     text: 'You know what you are paying before we start. No day rates, no surprise invoices.',
@@ -63,9 +62,15 @@ const WHY = [
     title: 'The same team, the same care',
     text: 'Your site is designed and built by the same people who work on our bigger projects, just scoped for the size of your business.',
   },
+  {
+    title: 'Help for local charities',
+    text: 'We offer discounts to local charities, and sometimes take on work for free.',
+    link: { href: '?charity=1#custom', label: 'Tell us about your charity' },
+  },
 ];
 
-export default async function LocalPage() {
+export default async function LocalPage({ searchParams }: { searchParams: Promise<{ charity?: string }> }) {
+  const { charity } = await searchParams;
   const base = await productsBase();
   const web = packagesIn('web');
 
@@ -102,18 +107,11 @@ export default async function LocalPage() {
             <li key={w.title}>
               <h3>{w.title}</h3>
               <p>{w.text}</p>
+              {w.link && <Link className="pk-process-link" href={w.link.href}>{w.link.label} →</Link>}
             </li>
           ))}
         </ol>
       </section>
-
-      <div className="pk-sec">
-        <div className="pk-places" aria-hidden>
-          {PLACES.map((pl) => (
-            <img key={pl.image} className="pk-place" src={pl.image} alt="" loading="lazy" />
-          ))}
-        </div>
-      </div>
 
       <section className="pk-sec" aria-labelledby="local-h">
         <h2 id="local-h">Local businesses we work with</h2>
@@ -161,6 +159,8 @@ export default async function LocalPage() {
         </div>
       </section>
 
+      <img className="pk-local-photo" src={PHOTO.image} alt="" loading="lazy" />
+
       <section className="pk-sec">
         <Link className="pk-growth-banner" href={`${base}/#growth`}>
           <span>
@@ -171,20 +171,30 @@ export default async function LocalPage() {
         </Link>
       </section>
 
-      <CustomEnquiry from="local" />
+      <section className="pk-sec">
+        <div className="pk-charity">
+          <div>
+            <p className="pt-eyebrow">Local charities</p>
+            <h2>Running a local charity?</h2>
+            <p>
+              We offer discounts to local charities, and sometimes take on work for free. If your charity needs a website,
+              a brand or a hand getting found online, get in touch.
+            </p>
+          </div>
+          <Link className="pt-btn pk-charity-btn" href="?charity=1#custom">
+            Get in touch now
+          </Link>
+        </div>
+      </section>
+
+      <CustomEnquiry from={charity ? 'local-charity' : 'local'} charity={Boolean(charity)} />
 
       <footer className="pt-foot pk-foot">
         <span>© Visions Design</span>
         {termsUrl() && <a href={termsUrl()}>Terms &amp; conditions</a>}
         {privacyUrl() && <a href={privacyUrl()}>Privacy policy</a>}
         <small className="pk-credits">
-          Photos:{' '}
-          {PLACES.map((pl, i) => (
-            <span key={pl.image}>
-              {i > 0 && ', '}
-              <a href={pl.source} target="_blank" rel="noopener">{pl.credit}</a>
-            </span>
-          ))}{' '}
+          Photo: <a href={PHOTO.source} target="_blank" rel="noopener">{PHOTO.credit}</a>{' '}
           (<a href={CC_BY_SA} target="_blank" rel="noopener license">CC BY-SA 2.0</a>)
         </small>
       </footer>

@@ -5,8 +5,30 @@ import { CustomForm } from './CustomForm';
  * "None of these quite right?": book a meeting, or leave details for the team.
  * On the overview (id="custom") and at the foot of every package and bundle page.
  */
-export function CustomEnquiry({ from }: { from?: string }) {
+export function CustomEnquiry({ from, charity }: { from?: string; charity?: boolean }) {
   const call = callUrl();
+  if (charity) {
+    return (
+      <section className="pk-custom" id="custom" aria-labelledby="custom-h">
+        <div className="pk-custom-copy">
+          <p className="pt-eyebrow">For local charities</p>
+          <h2 id="custom-h">Tell us about your charity</h2>
+          <p>
+            We offer discounts to local charities, and sometimes take on work for free. Tell us a little about your
+            charity and what you need, and we&apos;ll be in touch.
+          </p>
+          {call && (
+            <a className="pt-btn pk-custom-call" href={call} target="_blank" rel="noopener">
+              Book a meeting
+            </a>
+          )}
+        </div>
+        <div className="pk-custom-form-wrap">
+          <CustomForm from={from} />
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="pk-custom" id="custom" aria-labelledby="custom-h">
       <div className="pk-custom-copy">

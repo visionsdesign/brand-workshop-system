@@ -432,9 +432,27 @@ a.pk-mini-card:hover { border-color: rgba(255, 255, 255, 0.5); background: rgba(
 }
 @media (max-width: 700px) { .pk-growth-banner { padding: 24px; } .pk-growth-banner strong { font-size: 22px; } }
 
-.pk-places { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-@media (max-width: 1000px) { .pk-places { grid-template-columns: repeat(2, 1fr); } }
-.pk-place { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
-@media (max-width: 560px) { .pk-places { grid-template-columns: 1fr; } .pk-place { aspect-ratio: 3 / 2; } }
 .pk-credits { flex-basis: 100%; font-size: 11px; color: rgba(255, 255, 255, 0.4); }
 .pk-credits a { color: inherit; }
+
+.pk-hero-links { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.pk-local-link { font-size: 15px; }
+.pk-local-link a { color: #fff; text-underline-offset: 4px; }
+.pk-local-photo { display: block; width: 100%; height: clamp(280px, 55vh, 620px); margin-top: 64px; object-fit: cover; }
+
+.pk-charity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  padding: 36px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.pk-charity > div { max-width: 700px; }
+.pk-charity h2 { margin: 0 0 10px; font-size: 30px; font-weight: 400; }
+.pk-charity p:last-child { margin: 0; font-size: 18px; font-weight: 300; line-height: 1.5; color: rgba(255, 255, 255, 0.8); }
+.pk-charity-btn { flex: none; }
+@media (max-width: 700px) { .pk-charity { padding: 24px; } }
+.pk-process-link { display: inline-block; margin-top: 12px; color: #fff; font-size: 15px; text-underline-offset: 4px; }

@@ -52,7 +52,10 @@ export default async function Packages({ searchParams }: { searchParams: Promise
             Clear prices for the work we do every day. Monthly services are paid by Direct Debit. Projects start with a{' '}
             {DEPOSIT_PERCENT}% deposit. All prices are shown without VAT.
           </p>
-          <a className="pk-hero-custom" href="#custom">Need something custom? Talk to the team</a>
+          <span className="pk-hero-links">
+            <Link className="pk-hero-custom" href={`${base}/local`}>Local business? See our websites for local businesses</Link>
+            <a className="pk-hero-custom" href="#custom">Need something custom? Talk to the team</a>
+          </span>
         </div>
       </section>
 
@@ -112,6 +115,11 @@ export default async function Packages({ searchParams }: { searchParams: Promise
           <div className="pk-cat-head">
             <h2 id={`${c.id}-h`}>{c.name}</h2>
             <p>{c.lead}</p>
+            {c.id === 'web' && (
+              <p className="pk-local-link">
+                A local or independent business? <Link href={`${base}/local`}>See how we work with local businesses</Link>
+              </p>
+            )}
             <span className="pt-pill">
               {c.billing === 'monthly' ? `Monthly · ${minTermOfCategory(c)}-month minimum` : `Project · ${DEPOSIT_PERCENT}% deposit`}
             </span>
