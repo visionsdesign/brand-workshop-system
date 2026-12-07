@@ -262,6 +262,7 @@ function notifyPurchase(p: Purchase) {
             { type: 'mrkdwn', text: `*Payment*\n${status}` },
             { type: 'mrkdwn', text: `*Contact*\n${plain([p.contactName, p.contactEmail].filter(Boolean).join(' · '))}` },
             ...(discount ? [{ type: 'mrkdwn', text: discount }] : []),
+            ...(pkg?.internalNote ? [{ type: 'mrkdwn', text: `*To set up*\n${plain(pkg.internalNote)}` }] : []),
           ],
         },
       ],

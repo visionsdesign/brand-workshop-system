@@ -8,6 +8,8 @@ import {
   findPackage,
   gbp,
   minTerm,
+  offerEnds,
+  onSale,
   packagesIn,
   type Package,
 } from '@/lib/products/catalogue';
@@ -18,6 +20,7 @@ import { productsBase } from '@/lib/products/request';
 import { ViviBubble } from '@/components/portal/ViviBubble';
 import { ScrollReveal } from '../ScrollReveal';
 import { CustomEnquiry } from '../CustomEnquiry';
+import { OfferBanner } from '../OfferBanner';
 import { BuyButton } from '../BuyButton';
 import { BundlePage } from './BundlePage';
 import { bundleTitle, findBundle } from '@/lib/products/bundles';
@@ -45,6 +48,7 @@ const buyLabel = (p: Package) =>
 function Price({ p }: { p: Package }) {
   return (
     <p className="pk-price">
+      {p.offer && <s className="pk-was" aria-label={`Usually ${gbp(p.offer.wasPence)}`}>{gbp(p.offer.wasPence)}</s>}
       {gbp(p.pricePence)}
       {categoryOf(p).billing === 'monthly' && <span>/mo</span>}
     </p>
@@ -54,7 +58,9 @@ function Price({ p }: { p: Package }) {
 export default async function PackagePage({ params, searchParams }: Props) {
   const { id } = await params;
   const { cancelled } = await searchParams;
-  const p = findPackage(id);
+  const found = findPackage(id);
+  // A deal that has ended is no longer on the page
+  const p = found && onSale(found) ? found : null;
   if (!p) {
     const bundle = findBundle(id);
     if (!bundle) notFound();
@@ -77,6 +83,7 @@ export default async function PackagePage({ params, searchParams }: Props) {
 
   return (
     <main className="pt pk pk-pkg">
+      <OfferBanner base={base} />
       <header className="pt-bar pt-bar-solid pk-pkg-bar">
         <Link href={`${base}/#${c.id}`}>← All packages</Link>
         <Link href={home}>Visions Design</Link>
@@ -111,6 +118,7 @@ export default async function PackagePage({ params, searchParams }: Props) {
         <aside className="pt-tier pk-buybox" aria-label="Price and purchase">
           <Price p={p} />
           <p className="pk-billing">{billingNote(p)}</p>
+          {p.offer && <p className="pk-offer-ends">{p.offer.label} price, ends {offerEnds(p.offer)}</p>}
           <BuyButton packageId={p.id} enabled={canBuy} label={buyLabel(p)} />
           <ul className="pk-assure">
             {monthly ? (

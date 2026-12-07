@@ -1,7 +1,7 @@
 'use server';
 
 import { redirect } from 'next/navigation';
-import { findPackage } from '@/lib/products/catalogue';
+import { findPackage, onSale } from '@/lib/products/catalogue';
 import { findBundle } from '@/lib/products/bundles';
 import { createBundleCheckout, createProductCheckout, productsCanBuy } from '@/lib/products/checkout';
 import { productsBase, requestOrigin } from '@/lib/products/request';
@@ -15,7 +15,7 @@ export async function buyPackage(_prev: BuyState | undefined, form: FormData): P
   const id = String(form.get('package') ?? '');
   const pkg = findPackage(id);
   const bundle = pkg ? null : findBundle(id);
-  if (!pkg && !bundle) return { error: 'That package is no longer available.' };
+  if ((!pkg && !bundle) || (pkg && !onSale(pkg))) return { error: 'That package is no longer available.' };
   if (!productsCanBuy()) return { error: 'Online purchase is not open yet. Please get in touch.' };
   let url: string;
   try {

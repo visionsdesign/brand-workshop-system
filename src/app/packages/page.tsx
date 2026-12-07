@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { CATEGORIES, categoryOf, DEPOSIT_PERCENT, findPackage, gbp, minTermOfCategory, packagesIn } from '@/lib/products/catalogue';
+import { CATEGORIES, categoryOf, DEPOSIT_PERCENT, findPackage, gbp, minTermOfCategory, offerEnds, packagesIn } from '@/lib/products/catalogue';
 import { billingNote } from '@/lib/products/checkout';
 import {
   BUNDLES,
@@ -16,6 +16,7 @@ import { generalFaqs, privacyUrl, termsUrl } from './faqs';
 import { ViviBubble } from '@/components/portal/ViviBubble';
 import { ScrollReveal } from './ScrollReveal';
 import { CustomEnquiry } from './CustomEnquiry';
+import { OfferBanner } from './OfferBanner';
 import './packages.css';
 
 export const dynamic = 'force-dynamic';
@@ -36,6 +37,7 @@ export default async function Packages({ searchParams }: { searchParams: Promise
 
   return (
     <main className="pt pk">
+      <OfferBanner base={base} />
       <section className="pt-hero pk-hero">
         <img className="pt-hero-bg pt-bg-drift" src="/img/web/bg-title.jpg" alt="" />
         <img className="pt-hero-bg pt-bg-drift pt-bg-fade" src="/img/web/bg-voice.jpg" alt="" />
@@ -115,7 +117,7 @@ export default async function Packages({ searchParams }: { searchParams: Promise
           </div>
           <div className="pk-cards">
             {packagesIn(c.id).map((p) => (
-              <article className="pt-tier pk-card" id={p.id} key={p.id}>
+              <article className={`pt-tier pk-card${p.offer ? ' is-offer' : ''}`} id={p.id} key={p.id}>
                 <div className="pk-card-top">
                   <h3>
                     <Link href={`${base}/${p.id}`}>{p.name}</Link>
@@ -124,13 +126,15 @@ export default async function Packages({ searchParams }: { searchParams: Promise
                 </div>
                 <p className="pt-tier-lead">{p.summary}</p>
                 <p className="pk-price">
+                  {p.offer && <s className="pk-was" aria-label={`Usually ${gbp(p.offer.wasPence)}`}>{gbp(p.offer.wasPence)}</s>}
                   {gbp(p.pricePence)}
                   {c.billing === 'monthly' && <span>/mo</span>}
                 </p>
                 <p className="pk-billing">{billingNote(p)}</p>
+                {p.offer && <p className="pk-offer-ends">{p.offer.label} price, ends {offerEnds(p.offer)}</p>}
                 <ul>
-                  {p.inclusions.slice(0, 3).map((i) => <li key={i}>{i}</li>)}
-                  {p.inclusions.length > 3 && <li className="pk-more">+ {p.inclusions.length - 3} more included</li>}
+                  {(p.offer ? p.inclusions : p.inclusions.slice(0, 3)).map((i) => <li key={i}>{i}</li>)}
+                  {!p.offer && p.inclusions.length > 3 && <li className="pk-more">+ {p.inclusions.length - 3} more included</li>}
                 </ul>
                 <Link className="pt-btn pk-details-btn" href={`${base}/${p.id}`} aria-label={`See details: ${p.name}`}>
                   See details

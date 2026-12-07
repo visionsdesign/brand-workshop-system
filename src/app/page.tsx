@@ -6,6 +6,7 @@ import type { Tier } from '@/lib/portal/types';
 import { RedeemForm } from './redeem/RedeemForm';
 import { EnquiryForm } from './enquire/EnquiryForm';
 import { ViviBubble } from '@/components/portal/ViviBubble';
+import { OfferBanner } from './packages/OfferBanner';
 
 export const dynamic = 'force-dynamic';
 
@@ -52,6 +53,8 @@ const TIERS = [
 export default function Home() {
   return (
     <main className="pt">
+      {/* Deals from the packages page; /packages works on this host too */}
+      <OfferBanner base="/packages" />
       <section className="pt-hero">
         {/* Two gradients that slowly drift and fade into each other (still for reduced motion) */}
         <img className="pt-hero-bg pt-bg-drift" src="/img/web/bg-title.jpg" alt="" />

@@ -11,7 +11,8 @@ import {
   MIN_TERM_MONTHS,
   minTerm,
   RETAINER_MIN_TERM_MONTHS,
-  PACKAGES,
+  offerEnds,
+  packagesIn,
   VAT_PERCENT,
 } from './catalogue';
 import { DETAILS } from './details';
@@ -85,12 +86,13 @@ function bundlesBlock(): string {
 
 function catalogueBlock(): string {
   return CATEGORIES.map((c) => {
-    const lines = PACKAGES.filter((p) => p.category === c.id).map((p) => {
+    const lines = packagesIn(c.id).map((p) => {
       const price =
         c.billing === 'monthly'
           ? `${gbp(p.pricePence)} a month + VAT, ${minTerm(p)}-month minimum`
           : `${gbp(p.pricePence)} + VAT, ${gbp(depositPence(p))} deposit at checkout`;
-      return `- ${p.name}${p.tag ? ` (${p.tag})` : ''}: ${price}. ${p.summary} Includes: ${p.inclusions.join('; ')}.`;
+      const deal = p.offer ? ` ${p.offer.label} deal: usually ${gbp(p.offer.wasPence)} a month, ends ${offerEnds(p.offer)}.` : '';
+      return `- ${p.name}${p.tag ? ` (${p.tag})` : ''}: ${price}.${deal} ${p.summary} Includes: ${p.inclusions.join('; ')}.`;
     });
     return `${c.name} (${c.billing === 'monthly' ? 'monthly' : 'one-off project'}): ${c.lead}\n${lines.join('\n')}`;
   }).join('\n\n');

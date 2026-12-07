@@ -24,6 +24,19 @@ export interface Package {
   inclusions: string[];
   /** Shown as a small tag on the card */
   tag?: string;
+  /** A limited-time deal: pricePence is the deal price, shown against wasPence until endsOn */
+  offer?: Offer;
+  /** For the team only (Slack purchase message). Never shown to clients or given to Vivi. */
+  internalNote?: string;
+}
+
+export interface Offer {
+  /** e.g. "Christmas deal" */
+  label: string;
+  /** The usual price, shown crossed out */
+  wasPence: number;
+  /** Last day of the deal (UK date, YYYY-MM-DD). After it the package leaves the page and can't be bought. */
+  endsOn: string;
 }
 
 /** Recurring packages run for at least this many months, unless their category sets its own */
@@ -46,6 +59,22 @@ export const CATEGORIES: Category[] = [
 
 export const PACKAGES: Package[] = [
   // Growth
+  // Christmas deal. Fulfilled by the team through Soro (trysoro.com), white-labelled:
+  // never name Soro in anything a client sees (copy, checkout, emails, Vivi).
+  {
+    id: 'content-autopilot', category: 'growth', name: 'Content Autopilot', pricePence: 14900, tag: 'Christmas deal',
+    offer: { label: 'Christmas deal', wasPence: 24900, endsOn: '2026-12-14' },
+    summary: 'Fresh, search-ready articles published to your website every day, set up and looked after by our team.',
+    inclusions: [
+      'We set everything up and connect it to your website',
+      'Keyword research for your business and market',
+      'Up to 30 SEO articles a month, written in your brand voice',
+      'Published for you, with images, meta titles and internal links',
+      'Written to be found on Google and in AI search like ChatGPT',
+      'Christmas deal price kept for as long as you stay on the plan',
+    ],
+    internalNote: 'Set up via Soro (trysoro.com) under the Visions account: add the client site, brand voice and CMS connection. White-label, do not mention Soro to the client.',
+  },
   {
     id: 'grow-local', category: 'growth', name: 'Grow Local', pricePence: 39500,
     summary: 'Show up when people nearby search for what you do.',
@@ -170,7 +199,18 @@ export const categoryOf = (p: Package) => CATEGORIES.find((c) => c.id === p.cate
 export const minTermOfCategory = (c: Category) => c.minTermMonths ?? MIN_TERM_MONTHS;
 export const minTerm = (p: Package) => minTermOfCategory(categoryOf(p));
 export const findPackage = (id: string) => PACKAGES.find((p) => p.id === id) ?? null;
-export const packagesIn = (categoryId: string) => PACKAGES.filter((p) => p.category === categoryId);
+/** Packages on sale now (a deal disappears after its last day) */
+export const packagesIn = (categoryId: string) => PACKAGES.filter((p) => p.category === categoryId && onSale(p));
+
+/** Today's date in the UK, YYYY-MM-DD */
+const ukToday = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+/** False once a deal has ended */
+export const onSale = (p: Package) => !p.offer || ukToday() <= p.offer.endsOn;
+/** Deals running today */
+export const liveOffers = () => PACKAGES.filter((p) => p.offer && onSale(p));
+/** "14 December" */
+export const offerEnds = (o: Offer) =>
+  new Date(`${o.endsOn}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'Europe/London' });
 
 /** 25% of the project price, rounded to whole pounds so the card and checkout read cleanly */
 export const depositPence = (p: Package) => Math.round((p.pricePence * DEPOSIT_PERCENT) / 100 / 100) * 100;

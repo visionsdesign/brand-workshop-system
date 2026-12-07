@@ -22,6 +22,7 @@ import { ScrollReveal } from '../ScrollReveal';
 import { CustomEnquiry } from '../CustomEnquiry';
 import { BuyButton } from '../BuyButton';
 import { generalFaqs, privacyUrl, termsUrl } from '../faqs';
+import { OfferBanner } from '../OfferBanner';
 
 function steps(b: Bundle): Step[] {
   const monthly = bundleMonthly(b);
@@ -70,6 +71,7 @@ export function BundlePage({ bundle: b, base, cancelled }: { bundle: Bundle; bas
 
   return (
     <main className="pt pk pk-pkg">
+      <OfferBanner base={base} />
       <header className="pt-bar pt-bar-solid pk-pkg-bar">
         <Link href={`${base}/#bundles`}>← All packages</Link>
         <Link href={base || '/'}>Visions Design</Link>

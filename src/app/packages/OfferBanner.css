@@ -1,0 +1,27 @@
+/* The scrolling deal banner, used on the packages pages and the workshop homepage */
+.pk-offer-banner {
+  position: relative;
+  z-index: 6;
+  display: block;
+  overflow: hidden;
+  background: #fff;
+  color: #000;
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+}
+.pk-offer-banner:focus-visible { outline: 2px solid #000; outline-offset: -4px; }
+.pk-offer-track { display: flex; width: max-content; animation: pk-offer-scroll 60s linear infinite; }
+.pk-offer-banner:hover .pk-offer-track,
+.pk-offer-banner:focus-visible .pk-offer-track { animation-play-state: paused; }
+.pk-offer-run { display: flex; flex: none; }
+.pk-offer-item { display: inline-flex; align-items: center; gap: 12px; padding: 11px 28px; white-space: nowrap; }
+.pk-offer-item::after { content: '✦'; margin-left: 16px; font-size: 11px; }
+.pk-offer-item strong { font-weight: 600; }
+.pk-offer-cta { text-decoration: underline; text-underline-offset: 3px; }
+@keyframes pk-offer-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .pk-offer-track { animation: none; }
+  .pk-offer-run + .pk-offer-run { display: none; }
+}
+

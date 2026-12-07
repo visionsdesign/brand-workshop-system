@@ -23,6 +23,28 @@ export interface PackageDetail {
 
 export const DETAILS: Record<string, PackageDetail> = {
   // Growth
+  'content-autopilot': {
+    forWho:
+      'Businesses that know they should be blogging but never find the time, and want a steady flow of search-ready content without writing it themselves.',
+    faqs: [
+      {
+        q: 'What do I need to do?',
+        a: 'Very little. We set it all up, agree your brand voice and topics with you, and connect it to your website. After that new articles are published for you, and you can ask us to change the focus at any time.',
+      },
+      {
+        q: 'Will it work with my website?',
+        a: 'It works with WordPress, Shopify, Wix, Webflow, HubSpot and most other website platforms. Not sure about yours? Ask us before you buy.',
+      },
+      {
+        q: 'How is this different from Grow?',
+        a: 'Content Autopilot is about volume: lots of search-ready articles published for you, quickly. Grow adds hands-on SEO across your whole site, conversion work and a strategy call each quarter.',
+      },
+      {
+        q: 'How long does the Christmas deal price last?',
+        a: 'Buy before the deal ends and you keep the Christmas deal price for as long as you stay on the plan, with the usual 12-month minimum.',
+      },
+    ],
+  },
   'grow-local': {
     forWho:
       'Local businesses, trades and single-site services that win most of their work from people searching nearby.',

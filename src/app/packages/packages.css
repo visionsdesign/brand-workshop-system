@@ -399,3 +399,10 @@ a.pk-mini-card:hover { border-color: rgba(255, 255, 255, 0.5); background: rgba(
 @media (max-width: 900px) {
   .pk-custom { grid-template-columns: 1fr; gap: 28px; padding: 28px 20px; margin-top: 56px; }
 }
+
+/* ---------- Deals: the deal card (the banner's styles are in OfferBanner.css) ---------- */
+.pk-card.is-offer { grid-column: 1 / -1; border-color: #fff; }
+.pk-card.is-offer ul { columns: 2; column-gap: 32px; }
+@media (max-width: 960px) { .pk-card.is-offer ul { columns: 1; } }
+.pk-price .pk-was { margin: 0 10px 0 0; font-size: 0.55em; color: inherit; font-weight: 400; text-decoration: line-through; opacity: 0.55; }
+.pk-offer-ends { margin: 4px 0 0; font-size: 14px; font-weight: 600; }
