@@ -25,3 +25,7 @@
   .pk-offer-run + .pk-offer-run { display: none; }
 }
 
+
+/* Inside the page, under the deal's own card */
+.pk-offer-banner.is-inline { grid-column: 1 / -1; border-radius: 12px; }
+.pk-offer-banner.is-inline .pk-offer-track { animation-duration: 45s; }

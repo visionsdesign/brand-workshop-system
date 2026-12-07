@@ -6,8 +6,9 @@ import './OfferBanner.css';
  * A scrolling strip across the top of the packages pages while a deal is on.
  * Hidden after the deal's last day. Holds still for people who prefer reduced motion.
  */
-export function OfferBanner({ base }: { base: string }) {
-  const offers = liveOffers();
+export function OfferBanner({ base, only, inline }: { base: string; only?: string; inline?: boolean }) {
+  // `only`: just this package's deal. `inline`: a rounded strip inside the page, not across the top.
+  const offers = liveOffers().filter((p) => !only || p.id === only);
   if (offers.length === 0) return null;
   const items = offers.map((p) => ({
     id: p.id,
@@ -16,7 +17,7 @@ export function OfferBanner({ base }: { base: string }) {
   // The track holds the message several times over so the loop never shows a gap
   const run = Array.from({ length: 4 }, () => items).flat();
   return (
-    <Link className="pk-offer-banner" href={`${base}/${items[0].id}`} aria-label={`${items.map((i) => i.text).join('. ')}. See the deal`}>
+    <Link className={`pk-offer-banner${inline ? ' is-inline' : ''}`} href={`${base}/${items[0].id}`} aria-label={`${items.map((i) => i.text).join('. ')}. See the deal`}>
       <span className="pk-offer-track" aria-hidden>
         {[0, 1].map((half) => (
           <span className="pk-offer-run" key={half}>

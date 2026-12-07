@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Fragment } from 'react';
 import Link from 'next/link';
 import { CATEGORIES, categoryOf, DEPOSIT_PERCENT, findPackage, gbp, minTermOfCategory, offerEnds, packagesIn } from '@/lib/products/catalogue';
 import { billingNote } from '@/lib/products/checkout';
@@ -117,7 +118,8 @@ export default async function Packages({ searchParams }: { searchParams: Promise
           </div>
           <div className="pk-cards">
             {packagesIn(c.id).map((p) => (
-              <article className={`pt-tier pk-card${p.offer ? ' is-offer' : ''}`} id={p.id} key={p.id}>
+              <Fragment key={p.id}>
+              <article className={`pt-tier pk-card${p.offer ? ' is-offer' : ''}`} id={p.id}>
                 <div className="pk-card-top">
                   <h3>
                     <Link href={`${base}/${p.id}`}>{p.name}</Link>
@@ -140,6 +142,8 @@ export default async function Packages({ searchParams }: { searchParams: Promise
                   See details
                 </Link>
               </article>
+              {p.offer && <OfferBanner base={base} only={p.id} inline />}
+              </Fragment>
             ))}
           </div>
           {c.id === 'hosting' && (
