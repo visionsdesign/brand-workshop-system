@@ -9,7 +9,6 @@ import { PACKAGES_VIVI_FAQ } from '@/lib/products/vivi';
 export type ViviTopic = 'workshop' | 'packages';
 
 const RING = 'Ask me anything · Ask me anything · Ask me anything · ';
-const DISMISSED = 'vivi-dismissed';
 const MAX_CHARS = 600;
 
 /**
@@ -28,12 +27,7 @@ export function ViviBubble({ topic = 'workshop', packageId }: { topic?: ViviTopi
   // One ID per conversation, so the team sees each chat as a single thread
   const conversationId = useRef<string | null>(null);
 
-  // Show the questions on arrival on wide screens, unless closed earlier this visit
-  useEffect(() => {
-    try {
-      if (window.matchMedia('(min-width: 1200px)').matches && sessionStorage.getItem(DISMISSED) !== '1') setOpen(true);
-    } catch { /* ignore */ }
-  }, []);
+  // Starts closed: the questions open only when the visitor taps ViVi
 
   useEffect(() => {
     log.current?.scrollTo({ top: log.current.scrollHeight, behavior: 'smooth' });
@@ -41,7 +35,6 @@ export function ViviBubble({ topic = 'workshop', packageId }: { topic?: ViviTopi
 
   function close() {
     setOpen(false);
-    try { sessionStorage.setItem(DISMISSED, '1'); } catch { /* ignore */ }
   }
 
   /** A sample question: answered straight away from the written answer, and the chat carries on from there */
