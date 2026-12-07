@@ -406,3 +406,35 @@ a.pk-mini-card:hover { border-color: rgba(255, 255, 255, 0.5); background: rgba(
 @media (max-width: 960px) { .pk-card.is-offer ul { columns: 1; } }
 .pk-price .pk-was { margin: 0 10px 0 0; font-size: 0.55em; color: inherit; font-weight: 400; text-decoration: line-through; opacity: 0.55; }
 .pk-offer-ends { margin: 4px 0 0; font-size: 14px; font-weight: 600; }
+
+/* ---------- Local businesses page ---------- */
+.pk-local-intro { max-width: 760px; margin: 0 0 32px; font-size: 20px; font-weight: 300; line-height: 1.55; color: rgba(255, 255, 255, 0.85); }
+.pk-growth-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding: 32px 36px;
+  border-radius: 16px;
+  background: #fff;
+  color: #000;
+  text-decoration: none;
+  font-size: 18px;
+  line-height: 1.5;
+  transition: translate 0.3s ease, box-shadow 0.3s;
+}
+.pk-growth-banner > span:first-child { max-width: 680px; }
+.pk-growth-banner strong { display: block; margin-bottom: 4px; font-size: 26px; font-weight: 500; letter-spacing: -0.01em; }
+.pk-growth-cta { flex: none; padding: 12px 22px; border-radius: 999px; background: #000; color: #fff; font-size: 15px; font-weight: 500; }
+@media (prefers-reduced-motion: no-preference) {
+  .pk-growth-banner:hover { translate: 0 -4px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); }
+}
+@media (max-width: 700px) { .pk-growth-banner { padding: 24px; } .pk-growth-banner strong { font-size: 22px; } }
+
+.pk-places { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 1000px) { .pk-places { grid-template-columns: repeat(2, 1fr); } }
+.pk-place { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
+@media (max-width: 560px) { .pk-places { grid-template-columns: 1fr; } .pk-place { aspect-ratio: 3 / 2; } }
+.pk-credits { flex-basis: 100%; font-size: 11px; color: rgba(255, 255, 255, 0.4); }
+.pk-credits a { color: inherit; }
