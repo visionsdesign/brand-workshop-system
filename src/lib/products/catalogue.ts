@@ -63,7 +63,7 @@ export const PACKAGES: Package[] = [
   // never name Soro in anything a client sees (copy, checkout, emails, Vivi).
   {
     id: 'content-autopilot', category: 'growth', name: 'Content Autopilot', pricePence: 14900, tag: 'Christmas deal',
-    offer: { label: 'Christmas deal', wasPence: 24900, endsOn: '2026-12-14' },
+    offer: { label: 'Christmas deal', wasPence: 24900, endsOn: '2026-12-24' },
     summary: 'Fresh, search-ready articles published to your website every day, set up and looked after by our team.',
     inclusions: [
       'We set everything up and connect it to your website',
