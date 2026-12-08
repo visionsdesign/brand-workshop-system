@@ -129,7 +129,7 @@ export const PACKAGES: Package[] = [
   {
     id: 'web-launch', category: 'web', name: 'Launch', pricePence: 199500,
     summary: 'A sharp, mobile-ready site to get you online properly.',
-    inclusions: ['Up to 5 pages on our design framework', 'Mobile-ready', 'Contact form', 'Basic SEO setup', '2 rounds of revisions', 'Around 4 weeks'],
+    inclusions: ['Up to 5 pages on our design framework', 'CMS so you can update your own content', 'Mobile-ready', 'Contact form', 'Basic SEO setup', '2 rounds of revisions', 'Around 4 weeks'],
   },
   {
     id: 'web-business', category: 'web', name: 'Business', pricePence: 399500, tag: 'Most popular',

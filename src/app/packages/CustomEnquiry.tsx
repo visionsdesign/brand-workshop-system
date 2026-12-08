@@ -11,11 +11,11 @@ export function CustomEnquiry({ from, charity }: { from?: string; charity?: bool
     return (
       <section className="pk-custom" id="custom" aria-labelledby="custom-h">
         <div className="pk-custom-copy">
-          <p className="pt-eyebrow">For local charities</p>
+          <p className="pt-eyebrow">Visions Cares</p>
           <h2 id="custom-h">Tell us about your charity</h2>
           <p>
-            We offer discounts to local charities, and sometimes take on work for free. Tell us a little about your
-            charity and what you need, and we&apos;ll be in touch.
+            We offer discounts to local charities, and a few lucky ones get their project for free. Tell us a little
+            about your charity and what you need, and we&apos;ll be in touch.
           </p>
           {call && (
             <a className="pt-btn pk-custom-call" href={call} target="_blank" rel="noopener">

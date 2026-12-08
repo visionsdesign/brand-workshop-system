@@ -456,3 +456,35 @@ a.pk-mini-card:hover { border-color: rgba(255, 255, 255, 0.5); background: rgba(
 .pk-charity-btn { flex: none; }
 @media (max-width: 700px) { .pk-charity { padding: 24px; } }
 .pk-process-link { display: inline-block; margin-top: 12px; color: #fff; font-size: 15px; text-underline-offset: 4px; }
+
+/* Local page: heading on the left, copy on the right */
+.pk-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 16px 48px; align-items: start; }
+.pk-split h2 { margin: 0; }
+.pk-split .pk-local-intro { margin: 0 0 16px; }
+@media (max-width: 900px) { .pk-split { grid-template-columns: 1fr; } }
+
+/* Local page: Level up and Branding side by side */
+.pk-levelup { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .pk-levelup { grid-template-columns: 1fr; } }
+.pk-levelup-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 36px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  text-decoration: none;
+  transition: translate 0.3s ease, box-shadow 0.3s;
+}
+.pk-levelup-card.is-light { background: #fff; color: #000; border-color: #fff; }
+.pk-levelup-card .pt-eyebrow { margin: 0; }
+.pk-levelup-card.is-light .pt-eyebrow { color: rgba(0, 0, 0, 0.6); }
+.pk-levelup-card h2 { margin: 0; font-size: 34px; font-weight: 400; letter-spacing: -0.01em; }
+.pk-levelup-card p:not(.pt-eyebrow) { margin: 0 0 12px; font-size: 18px; font-weight: 300; line-height: 1.5; opacity: 0.85; }
+.pk-levelup-cta { margin-top: auto; align-self: flex-start; padding: 12px 22px; border-radius: 999px; background: #fff; color: #000; font-size: 15px; font-weight: 500; }
+.pk-levelup-card.is-light .pk-levelup-cta { background: #000; color: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  .pk-levelup-card:hover { translate: 0 -4px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); }
+}
+@media (max-width: 700px) { .pk-levelup-card { padding: 24px; } .pk-levelup-card h2 { font-size: 28px; } }

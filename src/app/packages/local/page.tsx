@@ -63,8 +63,8 @@ const WHY: { title: string; text: string; link?: { href: string; label: string }
     text: 'Your site is designed and built by the same people who work on our bigger projects, just scoped for the size of your business.',
   },
   {
-    title: 'Help for local charities',
-    text: 'We offer discounts to local charities, and sometimes take on work for free.',
+    title: 'Visions Cares',
+    text: 'We offer discounts to local charities, and a few lucky ones get their project for free.',
     link: { href: '?charity=1#custom', label: 'Tell us about your charity' },
   },
 ];
@@ -86,22 +86,41 @@ export default async function LocalPage({ searchParams }: { searchParams: Promis
         </header>
         <div className="pt-hero-copy">
           <p className="pt-eyebrow">For local businesses</p>
-          <h1>Great websites for the businesses <br className="pt-br-wide" />on your high&nbsp;street.</h1>
+          <h1>From one local <br className="pt-br-wide" />to&nbsp;another.</h1>
           <p className="pt-lede">
-            Independent shops, cafés, clinics and trades are the heart of a community. We made these packages so local
-            businesses can have a website as good as the big names, at a price that makes sense.
+            We&apos;re all for helping local businesses reach their potential. A website as good as the big names, without
+            the hefty price tag.
           </p>
           <a className="pk-hero-custom" href="#web">See the website packages</a>
         </div>
       </section>
 
-      <section className="pk-sec" aria-labelledby="why-h">
+      <section className="pk-sec pk-split" aria-labelledby="why-h">
         <h2 id="why-h">Why we do this</h2>
-        <p className="pk-local-intro">
-          A lot of our work is for larger organisations with larger budgets. But some of the projects we enjoy most are
-          for the independent businesses that make a place feel like home. These packages take what we have learned on
-          bigger projects and package it at a size and price that works for a smaller business.
-        </p>
+        <div>
+          <p className="pk-local-intro">
+            Over the last 15 years, we&apos;ve supported businesses across the globe, from SMEs to blue-chip companies, with
+            a range of budgets.
+          </p>
+          <p className="pk-local-intro">
+            But the projects we often enjoy most are for the independent businesses that make a place feel like home.
+            There&apos;s no place like home.
+          </p>
+        </div>
+      </section>
+
+      <section className="pk-sec pk-split" aria-labelledby="stack-h">
+        <h2 id="stack-h">Built smarter, priced fairer</h2>
+        <div>
+          <p className="pk-local-intro">
+            We&apos;ve changed the way we build websites. A modern set of tools and a streamlined process mean we can offer
+            far more competitive prices, without compromising on design, quality or care.
+          </p>
+        </div>
+      </section>
+
+      <section className="pk-sec" aria-labelledby="get-h">
+        <h2 id="get-h">What do you get?</h2>
         <ol className="pk-process">
           {WHY.map((w) => (
             <li key={w.title}>
@@ -161,24 +180,32 @@ export default async function LocalPage({ searchParams }: { searchParams: Promis
 
       <img className="pk-local-photo" src={PHOTO.image} alt="" loading="lazy" />
 
-      <section className="pk-sec">
-        <Link className="pk-growth-banner" href={`${base}/#growth`}>
-          <span>
-            <strong>Already have a website?</strong>
-            If you want to attract more visitors and be easier to find online, our Growth packages are made for you.
-          </span>
-          <span className="pk-growth-cta">See the Growth packages →</span>
-        </Link>
+      <section className="pk-sec" aria-label="More ways we can help">
+        <div className="pk-levelup">
+          <Link className="pk-levelup-card is-light" href={`${base}/#growth`}>
+            <p className="pt-eyebrow">Already have a website?</p>
+            <h2>Level up</h2>
+            <p>If you want to attract more visitors and be easier to find online, our Growth packages are made for you.</p>
+            <span className="pk-levelup-cta">See the Growth packages →</span>
+          </Link>
+          <Link className="pk-levelup-card" href={`${base}/#branding`}>
+            <p className="pt-eyebrow">Branding</p>
+            <h2>Branding just got easier</h2>
+            <p>Has your brand been on an evolution, or does it simply need a refresh? Talk to us about our branding packages too.</p>
+            <span className="pk-levelup-cta">See the Branding packages →</span>
+          </Link>
+        </div>
       </section>
 
       <section className="pk-sec">
         <div className="pk-charity">
           <div>
             <p className="pt-eyebrow">Local charities</p>
-            <h2>Running a local charity?</h2>
+            <h2>Visions Cares</h2>
             <p>
-              We offer discounts to local charities, and sometimes take on work for free. If your charity needs a website,
-              a brand or a hand getting found online, get in touch.
+              Giving back to those who need it most. We offer discounts to local charities, and a few lucky ones get their
+              project for free. If your charity&apos;s brand or website needs a new look, or you need a hand getting found
+              online, let us help.
             </p>
           </div>
           <Link className="pt-btn pk-charity-btn" href="?charity=1#custom">
