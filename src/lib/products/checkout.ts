@@ -24,6 +24,7 @@ import {
   bundleTitle,
   type Bundle,
 } from './bundles';
+import { partnerCouponId, partnerPackage, type Partner } from './partners';
 
 /** The page sells online when Stripe is configured; without it the Buy buttons say "coming soon" */
 export const productsCanBuy = () => Boolean(process.env.STRIPE_SECRET_KEY);
@@ -42,7 +43,14 @@ export function billingNote(p: Package): string {
     : `+ VAT. ${gbp(depositPence(p))} deposit today`;
 }
 
-export async function createProductCheckout(p: Package, origin: string, base: string): Promise<string> {
+export async function createProductCheckout(
+  listed: Package,
+  origin: string,
+  base: string,
+  partner?: Partner | null,
+): Promise<string> {
+  // From the partner page: charge the partner list price, less the partner discount
+  const p = partner ? partnerPackage(listed) : listed;
   const cat = categoryOf(p);
   const monthly = cat.billing === 'monthly';
   const name = `${cat.name}: ${p.name}`;
@@ -52,12 +60,20 @@ export async function createProductCheckout(p: Package, origin: string, base: st
     billing: cat.billing,
     totalPence: String(p.pricePence),
     ...(monthly ? {} : { depositPence: String(depositPence(p)), balancePence: String(balancePence(p)) }),
+    ...(partner ? { partner: partner.code, partnerName: partner.name } : {}),
   };
   const submitMessage = monthly
     ? `${gbp(p.pricePence)} + VAT a month on a ${minTerm(p)}-month minimum term, then monthly.`
     : `This is the ${DEPOSIT_PERCENT}% deposit that books your project. We'll invoice the balance (${gbp(balancePence(p))} + VAT before any discount) later.`;
 
-  const common = commonParams({ metadata, submitMessage, origin, base, cancelPath: p.id });
+  const common = commonParams({
+    metadata,
+    submitMessage,
+    origin,
+    base,
+    cancelPath: partner ? `partner?code=${encodeURIComponent(partner.code)}&cancelled=${p.id}` : p.id,
+    coupon: partner ? await partnerCouponId() : undefined,
+  });
   const taxRate = await vatRateId(false);
   const session = monthly
     ? await stripe().checkout.sessions.create({
@@ -171,12 +187,14 @@ function commonParams(o: {
   origin: string;
   base: string;
   cancelPath: string;
+  /** Applied by us (partner checkouts). Stripe allows either this or the client's own code, not both. */
+  coupon?: string;
 }): Stripe.Checkout.SessionCreateParams {
   const terms = termsUrl();
   return {
     billing_address_collection: 'required',
     // Codes are made in Stripe: Product catalogue → Coupons, then add a customer-facing promotion code
-    allow_promotion_codes: true,
+    ...(o.coupon ? { discounts: [{ coupon: o.coupon }] } : { allow_promotion_codes: true }),
     tax_id_collection: { enabled: true },
     custom_fields: [
       { key: 'company', label: { type: 'custom', custom: 'Company or business name' }, type: 'text', text: { maximum_length: 120 } },
@@ -190,6 +208,6 @@ function commonParams(o: {
     ...(requireTerms() ? { consent_collection: { terms_of_service: 'required' as const } } : {}),
     metadata: o.metadata,
     success_url: `${o.origin}${o.base}/success?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${o.origin}${o.base}/${o.cancelPath}?cancelled=1`,
+    cancel_url: `${o.origin}${o.base}/${o.cancelPath}${o.cancelPath.includes('?') ? '' : '?cancelled=1'}`,
   };
 }

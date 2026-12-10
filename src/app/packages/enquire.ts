@@ -45,7 +45,8 @@ export async function enquireCustom(_prev: CustomState | undefined, form: FormDa
   const areas = CATEGORIES.filter((c) => form.getAll('areas').includes(c.id)).map((c) => c.name);
   const fromId = get('from', 60);
   const charity = fromId === 'local-charity';
-  const from = fromId === 'local' || charity ? 'local businesses' : productLabel(fromId);
+  const from =
+    fromId === 'local' || charity ? 'local businesses' : fromId === 'partner' ? 'partner' : productLabel(fromId);
   const context = [
     charity ? 'CHARITY: asked about our charity discount or free work' : '',
     areas.length ? `Interested in: ${areas.join(', ')}` : '',

@@ -10,6 +10,7 @@ import type Stripe from 'stripe';
 import { stripe } from '@/lib/portal/payments';
 import { categoryOf, findPackage, gbp } from './catalogue';
 import { bundleMonthly, bundleTitle, findBundle } from './bundles';
+import { PARTNER_REWARD_MONTHS, PARTNER_REWARD_PERCENT, rewardPence } from './partners';
 
 /** What was bought, in words: "Web: Business" or "Momentum bundle" */
 export function productLabel(id: string): string | null {
@@ -36,6 +37,8 @@ export interface Purchase {
   stripeSubscriptionId: string | null;
   /** The discount code the client entered at checkout, if any */
   promoCode: string | null;
+  /** Bought from the partner page with this partner's code (not stored, read from Stripe) */
+  partnerName?: string | null;
   /** e.g. "10% off" or "£100 off, first 3 months" */
   discountLabel: string | null;
   /** Taken off today's payment, ex VAT */
@@ -98,13 +101,16 @@ function fromSession(s: Stripe.Checkout.Session): Purchase | null {
     contactName: s.customer_details?.name || '',
     contactEmail: s.customer_details?.email || '',
     amountPence: s.amount_total ?? 0,
-    totalPence: pkg ? pkg.pricePence : bundle!.projectPricePence,
+    // From the checkout, so partner prices are recorded as charged
+    totalPence: Number(s.metadata?.totalPence) || (pkg ? pkg.pricePence : bundle!.projectPricePence),
     balancePence: s.metadata?.balancePence ? Number(s.metadata.balancePence) : null,
     paymentStatus: s.payment_status,
     stripeCustomerId: idOf(s.customer),
     stripeSubscriptionId: idOf(s.subscription),
     // A bundle's code is described against today's deposit, like a project
     ...discountOf(s, billing === 'monthly'),
+    // Partner checkouts use a coupon, not a code the client typed: record the partner's code
+    ...(s.metadata?.partner ? { promoCode: s.metadata.partner, partnerName: s.metadata.partnerName ?? null } : {}),
     ...(bundle
       ? {
           bundleMonthlyPence: Number(s.metadata?.monthlyPence ?? 0),
@@ -238,7 +244,7 @@ function notifyPurchase(p: Purchase) {
         `Monthly: ${bundleMonthly(bundle).map((m) => m.name).join(' + ')}, ${gbp(p.bundleMonthlyPence ?? 0)}/mo + VAT from ${ukDate(p.bundleMonthlyStarts)}`,
       ].join('\n')
     : p.billing === 'monthly'
-      ? `Recurring, ${gbp(pkg!.pricePence)}/mo + VAT`
+      ? `Recurring, ${gbp(p.totalPence)}/mo + VAT`
       : `Deposit paid. Balance to invoice: ${gbp(balanceDue(p) ?? 0)} + VAT`;
   const status = p.paymentStatus === 'paid' ? 'Paid' : 'Direct Debit set up, payment pending';
   const text = `New purchase: ${who} bought ${what}`;
@@ -262,12 +268,24 @@ function notifyPurchase(p: Purchase) {
             { type: 'mrkdwn', text: `*Payment*\n${status}` },
             { type: 'mrkdwn', text: `*Contact*\n${plain([p.contactName, p.contactEmail].filter(Boolean).join(' · '))}` },
             ...(discount ? [{ type: 'mrkdwn', text: discount }] : []),
+            ...(p.partnerName ? [{ type: 'mrkdwn', text: partnerLine(p) }] : []),
             ...(pkg?.internalNote ? [{ type: 'mrkdwn', text: `*To set up*\n${plain(pkg.internalNote)}` }] : []),
           ],
         },
       ],
     }).catch((err) => console.error('Slack purchase notification failed', err)),
   );
+}
+
+/** The partner's name, code and the 10% they earn on this sale */
+function partnerLine(p: Purchase): string {
+  const paid = Math.round((p.totalPence * (100 - (p.discountPercent ?? 0))) / 100);
+  const reward = rewardPence(paid);
+  const owed =
+    p.billing === 'monthly'
+      ? `${gbp(reward)} a month (${PARTNER_REWARD_PERCENT}% of ${gbp(paid)}/mo) for the first ${PARTNER_REWARD_MONTHS} months the client pays, up to ${gbp(reward * PARTNER_REWARD_MONTHS)}`
+      : `${gbp(reward)} (${PARTNER_REWARD_PERCENT}% of the ${gbp(paid)} + VAT project), once the balance is paid`;
+  return `*Partner reward*\n${plain(p.partnerName ?? '')} (${plain(p.promoCode ?? '')}): ${owed}`;
 }
 
 export const ukDate = (iso?: string) =>

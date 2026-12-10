@@ -488,3 +488,33 @@ a.pk-mini-card:hover { border-color: rgba(255, 255, 255, 0.5); background: rgba(
   .pk-levelup-card:hover { translate: 0 -4px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); }
 }
 @media (max-width: 700px) { .pk-levelup-card { padding: 24px; } .pk-levelup-card h2 { font-size: 28px; } }
+
+/* Partner page */
+.pk-stats { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.pk-stats li { padding: 28px 24px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.03); }
+.pk-stats strong { display: block; font-size: clamp(40px, 5vw, 56px); font-weight: 300; letter-spacing: -0.03em; line-height: 1; }
+.pk-stats span { display: block; margin-top: 8px; color: rgba(255, 255, 255, 0.65); font-weight: 300; }
+.pk-process-3 { grid-template-columns: repeat(3, 1fr); }
+.pk-code {
+  display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;
+  padding: 40px; border-radius: 20px; background: #fff; color: #111;
+}
+.pk-code > div { max-width: 560px; }
+.pk-code .pt-eyebrow { color: rgba(0, 0, 0, 0.55); }
+.pk-code h2 { margin: 0 0 10px; font-size: 30px; font-weight: 400; }
+.pk-code p { margin: 0; font-size: 17px; font-weight: 300; line-height: 1.5; color: rgba(0, 0, 0, 0.75); }
+.pk-code-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.pk-code-form input {
+  height: 48px; min-width: 240px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(0, 0, 0, 0.25);
+  font: inherit; font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; color: #111; background: #fff;
+}
+.pk-code-form input::placeholder { text-transform: none; letter-spacing: 0; }
+.pk-code-form .pt-btn { background: #111; color: #fff; border-color: #111; }
+.pk-code-form .pt-error { flex-basis: 100%; margin: 4px 0 0; color: #b3261e; }
+.pk-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 900px) { .pk-process-3 { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+  .pk-stats { grid-template-columns: 1fr; }
+  .pk-code { padding: 24px; }
+  .pk-code-form, .pk-code-form input { width: 100%; min-width: 0; }
+}

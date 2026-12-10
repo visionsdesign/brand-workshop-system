@@ -26,6 +26,8 @@ export interface Package {
   tag?: string;
   /** A limited-time deal: pricePence is the deal price, shown against wasPence until endsOn */
   offer?: Offer;
+  /** Partner prices only: the deposit, kept in step with the normal deposit (see partners.ts) */
+  depositOverridePence?: number;
   /** For the team only (Slack purchase message). Never shown to clients or given to Vivi. */
   internalNote?: string;
 }
@@ -213,7 +215,8 @@ export const offerEnds = (o: Offer) =>
   new Date(`${o.endsOn}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'Europe/London' });
 
 /** 25% of the project price, rounded to whole pounds so the card and checkout read cleanly */
-export const depositPence = (p: Package) => Math.round((p.pricePence * DEPOSIT_PERCENT) / 100 / 100) * 100;
+export const depositPence = (p: Package) =>
+  p.depositOverridePence ?? Math.round((p.pricePence * DEPOSIT_PERCENT) / 100 / 100) * 100;
 export const balancePence = (p: Package) => p.pricePence - depositPence(p);
 
 export function gbp(pence: number): string {
